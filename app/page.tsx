@@ -95,7 +95,7 @@ export default function Home() {
       {/* ═══ BLACK INTRO ════════════════════════════════════ */}
       <div style={{
         position: "fixed", inset: 0, zIndex: 200,
-        background: "#030904",
+        background: "#0D0A0A",
         display: "flex", alignItems: "center", justifyContent: "center",
         opacity: phase >= 2 ? 0 : 1,
         pointerEvents: phase >= 2 ? "none" : "all",
@@ -118,7 +118,7 @@ export default function Home() {
             marginTop: 22,
             fontSize: 10,
             letterSpacing: "0.42em",
-            color: "rgba(255,255,255,0.22)",
+            color: "rgba(242,217,204,0.25)",
             textTransform: "uppercase",
             fontFamily: "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif",
           }}>
@@ -135,14 +135,14 @@ export default function Home() {
           position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
           display: "flex", alignItems: "center", justifyContent: "space-between",
           padding: "22px 52px",
-          background: "rgba(8,20,11,0.88)",
+          background: "rgba(17,16,16,0.88)",
           backdropFilter: "blur(18px)",
-          borderBottom: "1px solid rgba(245,245,240,0.05)",
+          borderBottom: "1px solid rgba(242,217,204,0.05)",
         }}>
           <Image src="/logo-nav.svg" alt="Shynly" width={124} height={42} style={{ objectFit: "contain" }} />
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <a href="#services" style={{ fontSize: 14, color: "rgba(245,245,240,0.4)", textDecoration: "none" }}>Services</a>
-            <a href="#pricing"  style={{ fontSize: 14, color: "rgba(245,245,240,0.4)", textDecoration: "none" }}>Pricing</a>
+            <a href="#services" style={{ fontSize: 14, color: "rgba(242,217,204,0.4)", textDecoration: "none" }}>Services</a>
+            <a href="#pricing"  style={{ fontSize: 14, color: "rgba(242,217,204,0.4)", textDecoration: "none" }}>Pricing</a>
             <Link href="/book" className="btn-primary" style={{ padding: "10px 22px", fontSize: 14, textDecoration: "none" }}>
               Book a clean
             </Link>
@@ -159,16 +159,16 @@ export default function Home() {
           gap: 40,
           position: "relative",
           overflow: "hidden",
-          background: "linear-gradient(160deg, #102418 0%, #0A1A0F 40%, #071410 100%)",
+          background: "linear-gradient(160deg, #1E1310 0%, #131010 40%, #0F0D0D 100%)",
         }}>
           {/* Atmospheric glow */}
           <div style={{
             position: "absolute", inset: 0, pointerEvents: "none",
-            background: "radial-gradient(ellipse 50% 60% at 50% 54%, rgba(0,184,148,0.09) 0%, transparent 68%)",
+            background: "radial-gradient(ellipse 50% 60% at 50% 54%, rgba(196,136,106,0.09) 0%, transparent 68%)",
           }} />
           <div style={{
             position: "absolute", inset: 0, pointerEvents: "none",
-            background: "radial-gradient(ellipse 30% 40% at 20% 30%, rgba(61,214,140,0.04) 0%, transparent 60%)",
+            background: "radial-gradient(ellipse 30% 40% at 20% 30%, rgba(196,136,106,0.04) 0%, transparent 60%)",
           }} />
 
           {/* LEFT */}
@@ -198,7 +198,7 @@ export default function Home() {
               movement.
             </div>
             <div style={{ maxWidth: 290, marginBottom: 40 }}>
-              <p style={{ fontSize: 15, color: "rgba(245,245,240,0.38)", lineHeight: 1.8 }}>
+              <p style={{ fontSize: 15, color: "rgba(242,217,204,0.38)", lineHeight: 1.8 }}>
                 Your freedom to enjoy life. We handle the details — consistently, carefully, every time.
               </p>
             </div>
@@ -223,7 +223,7 @@ export default function Home() {
               position: "absolute",
               width: 320, height: 320,
               borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(61,214,140,0.13) 0%, transparent 65%)",
+              background: "radial-gradient(circle, rgba(196,136,106,0.13) 0%, transparent 65%)",
               filter: "blur(28px)",
               pointerEvents: "none",
             }} />
@@ -247,8 +247,8 @@ export default function Home() {
                   width: b.s,
                   height: b.s,
                   borderRadius: "50%",
-                  border: "1.5px solid rgba(61,214,140,0.5)",
-                  background: "rgba(61,214,140,0.05)",
+                  border: "1.5px solid rgba(196,136,106,0.5)",
+                  background: "rgba(196,136,106,0.05)",
                   backdropFilter: "blur(2px)",
                   animation: `bubble ${b.dur} ease-out infinite ${b.del}`,
                 }} />
@@ -357,15 +357,15 @@ export default function Home() {
                   position: "absolute",
                   top: -3, bottom: -3,
                   width: 90,
-                  background: "linear-gradient(90deg, transparent, rgba(61,214,140,0.65), transparent)",
+                  background: "linear-gradient(90deg, transparent, rgba(196,136,106,0.65), transparent)",
                   borderRadius: 4,
                 }} />
                 {/* Surface */}
                 <div style={{
                   height: 6,
-                  background: "linear-gradient(90deg, rgba(61,214,140,0.08) 0%, rgba(61,214,140,0.55) 50%, rgba(61,214,140,0.08) 100%)",
+                  background: "linear-gradient(90deg, rgba(196,136,106,0.08) 0%, rgba(196,136,106,0.55) 50%, rgba(196,136,106,0.08) 100%)",
                   borderRadius: 4,
-                  boxShadow: "0 0 18px rgba(61,214,140,0.35)",
+                  boxShadow: "0 0 18px rgba(196,136,106,0.35)",
                 }} />
                 {/* Foam */}
                 <div className="foam-anim" style={{
@@ -381,7 +381,7 @@ export default function Home() {
                 position: "absolute",
                 bottom: 56, left: 0, right: 0,
                 height: 44,
-                background: "linear-gradient(180deg, rgba(61,214,140,0.05), transparent)",
+                background: "linear-gradient(180deg, rgba(196,136,106,0.05), transparent)",
                 borderRadius: "0 0 20px 20px",
               }} />
             </div>
@@ -391,7 +391,7 @@ export default function Home() {
               marginTop: 2,
               fontSize: 10,
               letterSpacing: "0.38em",
-              color: "rgba(245,245,240,0.18)",
+              color: "rgba(242,217,204,0.18)",
               textTransform: "uppercase",
               fontFamily: "var(--sans)",
             }}>Shynly</div>
@@ -425,7 +425,7 @@ export default function Home() {
               distinction.
             </div>
             <div style={{ maxWidth: 290, marginLeft: "auto", marginBottom: 36 }}>
-              <p style={{ fontSize: 15, color: "rgba(245,245,240,0.38)", lineHeight: 1.8 }}>
+              <p style={{ fontSize: 15, color: "rgba(242,217,204,0.38)", lineHeight: 1.8 }}>
                 100% vetted professionals. No contracts. No hidden fees. Just your home, immaculate.
               </p>
             </div>
@@ -433,14 +433,14 @@ export default function Home() {
               {[["100%","Vetted"],["5★","Rating"],["$0","Booking"]].map(([v,l]) => (
                 <div key={l}>
                   <div style={{ fontSize: 22, fontWeight: 800, color: "var(--white)" }}>{v}</div>
-                  <div style={{ fontSize: 11, color: "rgba(245,245,240,0.28)", marginTop: 3 }}>{l}</div>
+                  <div style={{ fontSize: 11, color: "rgba(242,217,204,0.28)", marginTop: 3 }}>{l}</div>
                 </div>
               ))}
             </div>
             {/* Jesko Jets bottom label */}
             <div style={{
               display: "flex", gap: 32, justifyContent: "flex-end",
-              fontSize: 9, letterSpacing: "0.18em", color: "rgba(245,245,240,0.16)",
+              fontSize: 9, letterSpacing: "0.18em", color: "rgba(242,217,204,0.16)",
               textTransform: "uppercase",
             }}>
               <span>Scroll down</span>
@@ -452,7 +452,7 @@ export default function Home() {
           <div style={{
             position: "absolute", bottom: 0, left: 60, right: 60,
             height: 1,
-            background: "rgba(245,245,240,0.05)",
+            background: "rgba(242,217,204,0.05)",
           }} />
         </section>
 
@@ -469,12 +469,12 @@ export default function Home() {
               <div key={s.title} className="svc-card">
                 <div className="tag" style={{ marginBottom: 24 }}>{s.tag}</div>
                 <h3 style={{ fontSize: 24, fontWeight: 700, letterSpacing: "-0.5px", marginBottom: 14 }}>{s.title}</h3>
-                <p style={{ fontSize: 15, lineHeight: 1.75, color: "rgba(245,245,240,0.5)", marginBottom: 24 }}>{s.desc}</p>
-                <div style={{ fontSize: 11, color: "rgba(245,245,240,0.3)", letterSpacing: "0.04em", marginBottom: 32, lineHeight: 1.9 }}>{s.detail}</div>
+                <p style={{ fontSize: 15, lineHeight: 1.75, color: "rgba(242,217,204,0.5)", marginBottom: 24 }}>{s.desc}</p>
+                <div style={{ fontSize: 11, color: "rgba(242,217,204,0.3)", letterSpacing: "0.04em", marginBottom: 32, lineHeight: 1.9 }}>{s.detail}</div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
-                  <span style={{ fontSize: 13, color: "rgba(245,245,240,0.3)" }}>From</span>
+                  <span style={{ fontSize: 13, color: "rgba(242,217,204,0.3)" }}>From</span>
                   <span style={{ fontSize: 40, fontWeight: 800, color: "var(--mint)", letterSpacing: "-1px" }}>{s.from}</span>
-                  <span style={{ fontSize: 13, color: "rgba(245,245,240,0.3)" }}>/ 1 BR</span>
+                  <span style={{ fontSize: 13, color: "rgba(242,217,204,0.3)" }}>/ 1 BR</span>
                 </div>
               </div>
             ))}
@@ -491,14 +491,14 @@ export default function Home() {
               No surprises.<br />Ever.
             </h2>
           </div>
-          <div style={{ borderRadius: 20, border: "1px solid rgba(245,245,240,0.08)", overflow: "hidden" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", padding: "20px 32px", background: "rgba(245,245,240,0.04)", borderBottom: "1px solid rgba(245,245,240,0.08)" }}>
+          <div style={{ borderRadius: 20, border: "1px solid rgba(242,217,204,0.08)", overflow: "hidden" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", padding: "20px 32px", background: "rgba(242,217,204,0.04)", borderBottom: "1px solid rgba(242,217,204,0.08)" }}>
               {["Home size","Standard","Deep Clean","Move-Out"].map((h, i) => (
-                <div key={h} style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" as const, color: i === 0 ? "rgba(245,245,240,0.3)" : "var(--mint)" }}>{h}</div>
+                <div key={h} style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" as const, color: i === 0 ? "rgba(242,217,204,0.3)" : "var(--mint)" }}>{h}</div>
               ))}
             </div>
             {PRICING.map((r, i) => (
-              <div key={r.size} style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", padding: "24px 32px", borderBottom: i < PRICING.length - 1 ? "1px solid rgba(245,245,240,0.05)" : "none" }}>
+              <div key={r.size} style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", padding: "24px 32px", borderBottom: i < PRICING.length - 1 ? "1px solid rgba(242,217,204,0.05)" : "none" }}>
                 <div style={{ fontSize: 15, fontWeight: 600 }}>{r.size}</div>
                 <div style={{ fontSize: 24, fontWeight: 800 }}>${r.s}</div>
                 <div style={{ fontSize: 24, fontWeight: 800 }}>${r.d}</div>
@@ -506,7 +506,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <p style={{ fontSize: 13, color: "rgba(245,245,240,0.3)", marginTop: 20, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 13, color: "rgba(242,217,204,0.3)", marginTop: 20, lineHeight: 1.7 }}>
             All prices pre-tax. Texas sales tax (+8.25%) added at checkout.
           </p>
         </section>
@@ -531,7 +531,7 @@ export default function Home() {
           <h2 style={{ fontSize: "clamp(44px, 6vw, 76px)", fontWeight: 800, letterSpacing: "-2px", lineHeight: 1.08, marginBottom: 24 }}>
             A cleaner home,<br /><span style={{ color: "var(--mint)" }}>this week.</span>
           </h2>
-          <p style={{ fontSize: 17, color: "rgba(245,245,240,0.45)", lineHeight: 1.7, marginBottom: 48, maxWidth: 480, margin: "0 auto 48px" }}>
+          <p style={{ fontSize: 17, color: "rgba(242,217,204,0.45)", lineHeight: 1.7, marginBottom: 48, maxWidth: 480, margin: "0 auto 48px" }}>
             Book online in under 2 minutes. Choose your date, your service, and your team.
           </p>
           <a href="/book" className="btn-primary" style={{ fontSize: 16, padding: "18px 44px", textDecoration: "none" }}>
@@ -545,15 +545,15 @@ export default function Home() {
         <section style={{
           margin: "0 48px 120px",
           borderRadius: 24,
-          background: "rgba(61,214,140,0.05)",
-          border: "1px solid rgba(61,214,140,0.12)",
+          background: "rgba(196,136,106,0.05)",
+          border: "1px solid rgba(196,136,106,0.12)",
           padding: "60px 64px",
           display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 32,
         }}>
           <div>
             <div className="tag" style={{ marginBottom: 16 }}>For cleaners</div>
             <h3 style={{ fontSize: 32, fontWeight: 700, letterSpacing: "-0.5px", marginBottom: 10 }}>Work on your terms.</h3>
-            <p style={{ fontSize: 15, color: "rgba(245,245,240,0.45)", lineHeight: 1.7, maxWidth: 480 }}>
+            <p style={{ fontSize: 15, color: "rgba(242,217,204,0.45)", lineHeight: 1.7, maxWidth: 480 }}>
               Keep 70% per job. 100% of tips. Flexible schedule — you pick which jobs to accept.
             </p>
           </div>
@@ -565,11 +565,11 @@ export default function Home() {
         {/* ═══ FOOTER ══════════════════════════════════════ */}
         <footer style={{
           padding: "32px 48px",
-          borderTop: "1px solid rgba(245,245,240,0.07)",
+          borderTop: "1px solid rgba(242,217,204,0.07)",
           display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap" as const, gap: 16,
         }}>
           <Image src="/logo-nav.svg" alt="Shynly" width={90} height={30} style={{ objectFit: "contain", opacity: 0.5 }} />
-          <span style={{ fontSize: 13, color: "rgba(245,245,240,0.2)" }}>© 2026 Shynly · Dallas, TX</span>
+          <span style={{ fontSize: 13, color: "rgba(242,217,204,0.2)" }}>© 2026 Shynly · Dallas, TX</span>
         </footer>
       </div>
     </>

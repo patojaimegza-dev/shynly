@@ -44,19 +44,19 @@ export default function BookPage() {
           <h1 style={{ fontSize: 40, fontWeight: 800, letterSpacing: "-1px", marginBottom: 16, color: "var(--white)" }}>
             You&apos;re booked!
           </h1>
-          <p style={{ fontSize: 17, color: "rgba(245,245,240,0.5)", lineHeight: 1.7, marginBottom: 36 }}>
+          <p style={{ fontSize: 17, color: "rgba(242,217,204,0.5)", lineHeight: 1.7, marginBottom: 36 }}>
             We&apos;ll confirm within a few hours via email or WhatsApp.
             No payment needed until the day of your clean.
           </p>
           <div style={{
-            background: "rgba(61,214,140,0.06)",
-            border: "1px solid rgba(61,214,140,0.2)",
+            background: "rgba(196,136,106,0.06)",
+            border: "1px solid rgba(196,136,106,0.2)",
             borderRadius: 16,
             padding: "24px 32px",
             marginBottom: 36,
             textAlign: "left",
           }}>
-            <div style={{ fontSize: 13, color: "rgba(245,245,240,0.4)", marginBottom: 12 }}>Booking summary</div>
+            <div style={{ fontSize: 13, color: "rgba(242,217,204,0.4)", marginBottom: 12 }}>Booking summary</div>
             {[
               ["Service", form.service === "standard" ? "Standard Clean" : form.service === "deep" ? "Deep Clean" : "Move-Out Clean"],
               ["Bedrooms", `${form.bedrooms} BR`],
@@ -64,8 +64,8 @@ export default function BookPage() {
               ["Address", form.address],
               ["Total", `$${total} (incl. 8.25% tax)`],
             ].map(([k,v]) => (
-              <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid rgba(245,245,240,0.05)", fontSize: 14 }}>
-                <span style={{ color: "rgba(245,245,240,0.4)" }}>{k}</span>
+              <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid rgba(242,217,204,0.05)", fontSize: 14 }}>
+                <span style={{ color: "rgba(242,217,204,0.4)" }}>{k}</span>
                 <span style={{ fontWeight: 600, color: "var(--white)" }}>{v}</span>
               </div>
             ))}
@@ -82,12 +82,12 @@ export default function BookPage() {
       <nav style={{
         padding: "20px 48px",
         display: "flex", alignItems: "center", justifyContent: "space-between",
-        borderBottom: "1px solid rgba(245,245,240,0.06)",
+        borderBottom: "1px solid rgba(242,217,204,0.06)",
       }}>
         <Link href="/">
           <Image src="/logo-nav.svg" alt="Shynly" width={120} height={40} style={{ objectFit: "contain" }} />
         </Link>
-        <Link href="/" style={{ fontSize: 14, color: "rgba(245,245,240,0.4)", textDecoration: "none" }}>
+        <Link href="/" style={{ fontSize: 14, color: "rgba(242,217,204,0.4)", textDecoration: "none" }}>
           ← Back
         </Link>
       </nav>
@@ -116,7 +116,7 @@ export default function BookPage() {
 
           {/* Contact */}
           <div style={{ marginBottom: 36 }}>
-            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "rgba(245,245,240,0.3)", marginBottom: 16 }}>
+            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "rgba(242,217,204,0.3)", marginBottom: 16 }}>
               Contact
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
@@ -143,7 +143,7 @@ export default function BookPage() {
 
           {/* Service */}
           <div style={{ marginBottom: 36 }}>
-            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "rgba(245,245,240,0.3)", marginBottom: 16 }}>
+            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "rgba(242,217,204,0.3)", marginBottom: 16 }}>
               Service type
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
@@ -157,14 +157,14 @@ export default function BookPage() {
                   style={{
                     padding: "16px",
                     borderRadius: 12,
-                    border: form.service === opt.id ? "1.5px solid var(--mint)" : "1px solid rgba(245,245,240,0.1)",
-                    background: form.service === opt.id ? "rgba(61,214,140,0.08)" : "rgba(245,245,240,0.02)",
+                    border: form.service === opt.id ? "1.5px solid var(--mint)" : "1px solid rgba(242,217,204,0.1)",
+                    background: form.service === opt.id ? "rgba(196,136,106,0.08)" : "rgba(242,217,204,0.02)",
                     cursor: "pointer",
                     textAlign: "left" as const,
                     transition: "all 0.2s",
                   }}>
                   <div style={{ fontSize: 14, fontWeight: 700, color: form.service === opt.id ? "var(--mint)" : "var(--white)", marginBottom: 4 }}>{opt.label}</div>
-                  <div style={{ fontSize: 12, color: "rgba(245,245,240,0.35)" }}>{opt.sub}</div>
+                  <div style={{ fontSize: 12, color: "rgba(242,217,204,0.35)" }}>{opt.sub}</div>
                 </button>
               ))}
             </div>
@@ -172,7 +172,7 @@ export default function BookPage() {
 
           {/* Bedrooms */}
           <div style={{ marginBottom: 36 }}>
-            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "rgba(245,245,240,0.3)", marginBottom: 16 }}>
+            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "rgba(242,217,204,0.3)", marginBottom: 16 }}>
               Home size
             </div>
             <div style={{ display: "flex", gap: 10 }}>
@@ -182,9 +182,9 @@ export default function BookPage() {
                   style={{
                     padding: "12px 20px",
                     borderRadius: 10,
-                    border: form.bedrooms === val ? "1.5px solid var(--mint)" : "1px solid rgba(245,245,240,0.1)",
-                    background: form.bedrooms === val ? "rgba(61,214,140,0.08)" : "rgba(245,245,240,0.02)",
-                    color: form.bedrooms === val ? "var(--mint)" : "rgba(245,245,240,0.6)",
+                    border: form.bedrooms === val ? "1.5px solid var(--mint)" : "1px solid rgba(242,217,204,0.1)",
+                    background: form.bedrooms === val ? "rgba(196,136,106,0.08)" : "rgba(242,217,204,0.02)",
+                    color: form.bedrooms === val ? "var(--mint)" : "rgba(242,217,204,0.6)",
                     fontSize: 14, fontWeight: 600,
                     cursor: "pointer",
                     transition: "all 0.2s",
@@ -198,7 +198,7 @@ export default function BookPage() {
 
           {/* Date & Address */}
           <div style={{ marginBottom: 36 }}>
-            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "rgba(245,245,240,0.3)", marginBottom: 16 }}>
+            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "rgba(242,217,204,0.3)", marginBottom: 16 }}>
               Details
             </div>
             <div style={{ marginBottom: 12 }}>
@@ -219,7 +219,7 @@ export default function BookPage() {
           <button type="submit" className="btn-primary" style={{ width: "100%", justifyContent: "center", fontSize: 16, padding: "18px" }}>
             Request booking →
           </button>
-          <p style={{ fontSize: 12, color: "rgba(245,245,240,0.25)", marginTop: 16, textAlign: "center" as const, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 12, color: "rgba(242,217,204,0.25)", marginTop: 16, textAlign: "center" as const, lineHeight: 1.6 }}>
             No payment now. We confirm within a few hours via WhatsApp or email.
           </p>
         </form>
@@ -227,24 +227,24 @@ export default function BookPage() {
         {/* RIGHT: Summary */}
         <div style={{
           position: "sticky" as const, top: 32,
-          background: "rgba(245,245,240,0.03)",
-          border: "1px solid rgba(245,245,240,0.08)",
+          background: "rgba(242,217,204,0.03)",
+          border: "1px solid rgba(242,217,204,0.08)",
           borderRadius: 20,
           padding: 32,
         }}>
-          <div style={{ fontSize: 12, color: "rgba(245,245,240,0.35)", letterSpacing: "0.06em", textTransform: "uppercase" as const, marginBottom: 24 }}>
+          <div style={{ fontSize: 12, color: "rgba(242,217,204,0.35)", letterSpacing: "0.06em", textTransform: "uppercase" as const, marginBottom: 24 }}>
             Your estimate
           </div>
 
           {/* Price display */}
-          <div style={{ marginBottom: 24, padding: "24px", background: "rgba(61,214,140,0.05)", borderRadius: 14, border: "1px solid rgba(61,214,140,0.12)" }}>
+          <div style={{ marginBottom: 24, padding: "24px", background: "rgba(196,136,106,0.05)", borderRadius: 14, border: "1px solid rgba(196,136,106,0.12)" }}>
             <div style={{ fontSize: 48, fontWeight: 900, color: "var(--mint)", letterSpacing: "-2px", lineHeight: 1 }}>
               ${price}
             </div>
-            <div style={{ fontSize: 13, color: "rgba(245,245,240,0.35)", marginTop: 8 }}>
+            <div style={{ fontSize: 13, color: "rgba(242,217,204,0.35)", marginTop: 8 }}>
               + ${tax} Texas sales tax
             </div>
-            <div style={{ fontSize: 15, fontWeight: 700, color: "rgba(245,245,240,0.8)", marginTop: 4 }}>
+            <div style={{ fontSize: 15, fontWeight: 700, color: "rgba(242,217,204,0.8)", marginTop: 4 }}>
               = ${total} total
             </div>
           </div>
@@ -255,26 +255,26 @@ export default function BookPage() {
               {form.service === "standard" ? "Standard Clean" : form.service === "deep" ? "Deep Clean" : "Move-Out Clean"}
               {" · "}{form.bedrooms} BR
             </div>
-            <div style={{ fontSize: 13, color: "rgba(245,245,240,0.35)" }}>
+            <div style={{ fontSize: 13, color: "rgba(242,217,204,0.35)" }}>
               Priced before tax
             </div>
           </div>
 
           {/* Includes */}
           <div style={{ marginBottom: 28 }}>
-            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "rgba(245,245,240,0.25)", marginBottom: 12 }}>
+            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "rgba(242,217,204,0.25)", marginBottom: 12 }}>
               Includes
             </div>
             {(INCLUDES[form.service] ?? []).map(item => (
               <div key={item} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
                 <span style={{ color: "var(--mint)", fontSize: 14 }}>✓</span>
-                <span style={{ fontSize: 14, color: "rgba(245,245,240,0.6)" }}>{item}</span>
+                <span style={{ fontSize: 14, color: "rgba(242,217,204,0.6)" }}>{item}</span>
               </div>
             ))}
           </div>
 
           {/* Trust */}
-          <div style={{ borderTop: "1px solid rgba(245,245,240,0.07)", paddingTop: 20 }}>
+          <div style={{ borderTop: "1px solid rgba(242,217,204,0.07)", paddingTop: 20 }}>
             {[
               "100% vetted & background-checked",
               "No payment until day of clean",
@@ -283,7 +283,7 @@ export default function BookPage() {
             ].map(t => (
               <div key={t} style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 10 }}>
                 <span style={{ color: "var(--mint)", fontSize: 12, marginTop: 2 }}>✦</span>
-                <span style={{ fontSize: 13, color: "rgba(245,245,240,0.4)", lineHeight: 1.5 }}>{t}</span>
+                <span style={{ fontSize: 13, color: "rgba(242,217,204,0.4)", lineHeight: 1.5 }}>{t}</span>
               </div>
             ))}
           </div>
@@ -297,7 +297,7 @@ const labelStyle: React.CSSProperties = {
   display: "block",
   fontSize: 12,
   fontWeight: 600,
-  color: "rgba(245,245,240,0.4)",
+  color: "rgba(242,217,204,0.4)",
   marginBottom: 8,
   letterSpacing: "0.02em",
 };
@@ -305,8 +305,8 @@ const labelStyle: React.CSSProperties = {
 const inputStyle: React.CSSProperties = {
   width: "100%",
   padding: "13px 16px",
-  background: "rgba(245,245,240,0.04)",
-  border: "1px solid rgba(245,245,240,0.1)",
+  background: "rgba(242,217,204,0.04)",
+  border: "1px solid rgba(242,217,204,0.1)",
   borderRadius: 10,
   color: "var(--white)",
   fontSize: 14,

@@ -3,13 +3,13 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --bg: #050F09;
-  --bg2: #081410;
-  --mint: #3DD68C;
-  --mint-soft: rgba(61,214,140,0.12);
-  --gold: #E8C87A;
-  --white: #F5F5F0;
-  --grey: rgba(245,245,240,0.4);
+  --bg: #111010;
+  --bg2: #1A1818;
+  --mint: #C4886A;
+  --mint-soft: rgba(196,136,106,0.12);
+  --gold: #C4886A;
+  --white: #F2D9CC;
+  --grey: rgba(242,217,204,0.4);
   --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   --mono: 'SF Mono', 'Fira Code', ui-monospace, monospace;
 }
@@ -60,7 +60,7 @@ body::before {
   align-items: center;
   gap: 10px;
   background: var(--mint);
-  color: #050F09;
+  color: #111010;
   font-weight: 700;
   font-size: 15px;
   letter-spacing: -0.01em;
@@ -72,9 +72,9 @@ body::before {
   transition: all 0.25s ease;
 }
 .btn-primary:hover {
-  background: #5AE6A0;
+  background: #D4987A;
   transform: translateY(-2px);
-  box-shadow: 0 20px 60px rgba(61,214,140,0.3);
+  box-shadow: 0 20px 60px rgba(196,136,106,0.35);
 }
 
 .btn-ghost {
@@ -105,8 +105,8 @@ body::before {
   transition: all 0.35s ease;
 }
 .svc-card:hover {
-  background: rgba(61,214,140,0.05);
-  border-color: rgba(61,214,140,0.2);
+  background: rgba(196,136,106,0.05);
+  border-color: rgba(196,136,106,0.2);
   transform: translateY(-6px);
 }
 
@@ -124,7 +124,7 @@ body::before {
   text-transform: uppercase;
   padding: 5px 12px;
   border-radius: 100px;
-  border: 1px solid rgba(61,214,140,0.3);
+  border: 1px solid rgba(196,136,106,0.3);
   color: var(--mint);
 }
 
@@ -139,7 +139,7 @@ body::before {
   cursor: default;
 }
 .area-pill:hover {
-  border-color: rgba(61,214,140,0.3);
+  border-color: rgba(196,136,106,0.3);
   color: var(--mint);
-  background: rgba(61,214,140,0.05);
+  background: rgba(196,136,106,0.05);
 }
