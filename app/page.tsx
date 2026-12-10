@@ -56,36 +56,40 @@ export default function Home() {
   return (
     <>
       <style>{`
-        @keyframes scrub {
-          0%   { transform: translateX(-64px) rotate(-8deg); }
-          20%  { transform: translateX(-18px) rotate(-1deg); }
-          50%  { transform: translateX(64px) rotate(8deg); }
-          80%  { transform: translateX(18px) rotate(1deg); }
-          100% { transform: translateX(-64px) rotate(-8deg); }
+        @keyframes squeeze {
+          0%,100% { transform: translateX(-68px) rotate(-7deg) scaleY(1); }
+          22%     { transform: translateX(-10px) rotate(-0.5deg) scaleY(0.87); }
+          25%     { transform: translateX(0px) rotate(0deg) scaleY(0.84); }
+          28%     { transform: translateX(12px) rotate(1deg) scaleY(0.87); }
+          50%     { transform: translateX(68px) rotate(7deg) scaleY(1); }
+          72%     { transform: translateX(12px) rotate(0.5deg) scaleY(0.87); }
+          75%     { transform: translateX(0px) rotate(0deg) scaleY(0.84); }
+          78%     { transform: translateX(-10px) rotate(-1deg) scaleY(0.87); }
         }
-        @keyframes bubble {
-          0%   { opacity: 0; transform: translateY(0) scale(0.3); }
-          18%  { opacity: 1; }
-          100% { opacity: 0; transform: translateY(-110px) scale(1.5); }
+        @keyframes water-fall {
+          0%   { opacity: 0; transform: translateY(-3px) scaleY(0.4); }
+          8%   { opacity: 1; transform: translateY(0) scaleY(1); }
+          65%  { opacity: 0.9; }
+          100% { opacity: 0; transform: translateY(72px) scaleY(2.2); }
         }
         @keyframes shimmer {
           from { transform: translateX(-180px); opacity: 0; }
-          22%  { opacity: 0.7; }
-          78%  { opacity: 0.7; }
+          22%  { opacity: 0.65; }
+          78%  { opacity: 0.65; }
           to   { transform: translateX(180px); opacity: 0; }
         }
         @keyframes foam {
-          0%, 100% { opacity: 0.2; transform: scaleX(0.7); }
-          50%       { opacity: 0.5; transform: scaleX(1.05); }
+          0%, 100% { opacity: 0.18; transform: scaleX(0.7); }
+          50%       { opacity: 0.45; transform: scaleX(1.05); }
         }
         @keyframes glow-pulse {
-          0%, 100% { opacity: 0.4; }
-          50%       { opacity: 0.75; }
+          0%, 100% { opacity: 0.35; }
+          50%       { opacity: 0.7; }
         }
-        .sponge-anim   { animation: scrub 2.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .shimmer-anim  { animation: shimmer 2.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .foam-anim     { animation: foam 2.5s ease-in-out infinite; }
-        .glow-anim     { animation: glow-pulse 2.5s ease-in-out infinite; }
+        .sponge-anim   { animation: squeeze 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; transform-origin: center bottom; }
+        .shimmer-anim  { animation: shimmer 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+        .foam-anim     { animation: foam 2.6s ease-in-out infinite; }
+        .glow-anim     { animation: glow-pulse 2.6s ease-in-out infinite; }
       `}</style>
 
       {/* ═══ BLACK INTRO ════════════════════════════════════ */}
@@ -250,72 +254,100 @@ export default function Home() {
                 }} />
               ))}
 
-              {/* Sponge */}
+              {/* Realistic sponge — SVG */}
               <div className="sponge-anim" style={{
                 position: "absolute",
-                bottom: 108,
+                bottom: 106,
                 left: "50%",
-                marginLeft: -57,
+                marginLeft: -75,
               }}>
-                <div style={{ position: "relative", width: 114, height: 76 }}>
-                  {/* Body */}
-                  <div style={{
+                {/* Water drops falling from sponge bottom */}
+                {[
+                  { left: 20, delay: "0s",    dur: "1.7s" },
+                  { left: 48, delay: "0.45s", dur: "1.9s" },
+                  { left: 78, delay: "0.9s",  dur: "1.6s" },
+                  { left: 108,delay: "1.35s", dur: "1.8s" },
+                  { left: 36, delay: "0.65s", dur: "2.0s" },
+                  { left: 94, delay: "1.1s",  dur: "1.75s" },
+                ].map((d, i) => (
+                  <div key={i} style={{
                     position: "absolute",
-                    top: 0, left: 0, right: 0,
-                    height: 52,
-                    background: "linear-gradient(145deg, #FFE566 0%, #F5A623 55%, #E8841A 100%)",
-                    borderRadius: "13px 13px 3px 3px",
-                    boxShadow: "0 8px 32px rgba(245,166,35,0.35), inset 0 3px 8px rgba(255,255,255,0.45), inset 0 -2px 4px rgba(0,0,0,0.12)",
-                  }}>
-                    {/* Texture pores */}
-                    {[
-                      {t:9,l:11},{t:24,l:18},{t:9,l:36},{t:24,l:46},
-                      {t:9,l:62},{t:24,l:72},{t:9,l:88},{t:24,l:97},
-                    ].map((p,i) => (
-                      <div key={i} style={{
-                        position: "absolute",
-                        width: 7, height: 7,
-                        borderRadius: "50%",
-                        background: "rgba(170,90,0,0.22)",
-                        top: p.t, left: p.l,
-                        boxShadow: "inset 0 1px 3px rgba(0,0,0,0.35)",
-                      }} />
+                    left: d.left,
+                    top: 82,
+                    width: 5,
+                    height: 10,
+                    borderRadius: "50% 50% 50% 50% / 35% 35% 65% 65%",
+                    background: "linear-gradient(180deg, rgba(140,220,245,0.95) 0%, rgba(70,180,215,0.4) 100%)",
+                    animation: `water-fall ${d.dur} ease-in infinite ${d.delay}`,
+                    pointerEvents: "none",
+                  }} />
+                ))}
+                {/* SVG Sponge */}
+                <svg width="150" height="88" viewBox="0 0 150 88" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <filter id="sp-shadow" x="-10%" y="-10%" width="130%" height="145%">
+                      <feDropShadow dx="1" dy="6" stdDeviation="6" floodColor="rgba(0,0,0,0.55)" />
+                    </filter>
+                    <linearGradient id="sp-top" x1="10%" y1="0%" x2="90%" y2="100%">
+                      <stop offset="0%" stopColor="#FFE87A" />
+                      <stop offset="38%" stopColor="#F5B027" />
+                      <stop offset="100%" stopColor="#C07810" />
+                    </linearGradient>
+                    <radialGradient id="sp-shine" cx="28%" cy="18%" r="52%">
+                      <stop offset="0%" stopColor="rgba(255,255,255,0.62)" />
+                      <stop offset="75%" stopColor="rgba(255,255,255,0)" />
+                    </radialGradient>
+                    <linearGradient id="sp-scrub" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#4A9A5C" />
+                      <stop offset="100%" stopColor="#1B4028" />
+                    </linearGradient>
+                    <linearGradient id="sp-wet" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="rgba(140,220,245,0.3)" />
+                      <stop offset="100%" stopColor="rgba(140,220,245,0)" />
+                    </linearGradient>
+                  </defs>
+                  {/* Contact shadow */}
+                  <ellipse cx="75" cy="86" rx="60" ry="6" fill="rgba(0,0,0,0.3)" />
+                  <g filter="url(#sp-shadow)">
+                    {/* Main sponge body */}
+                    <rect x="8" y="6" width="134" height="54" rx="12" fill="url(#sp-top)" />
+                    {/* Organic pores — row 1 */}
+                    <circle cx="24" cy="17" r="5.5" fill="none" stroke="rgba(110,52,0,0.48)" strokeWidth="2" />
+                    <circle cx="44" cy="13" r="4"   fill="none" stroke="rgba(110,52,0,0.42)" strokeWidth="1.5" />
+                    <circle cx="60" cy="22" r="5"   fill="none" stroke="rgba(110,52,0,0.46)" strokeWidth="2" />
+                    <circle cx="78" cy="14" r="3.5" fill="none" stroke="rgba(110,52,0,0.40)" strokeWidth="1.5" />
+                    <circle cx="94" cy="20" r="5.5" fill="none" stroke="rgba(110,52,0,0.46)" strokeWidth="2" />
+                    <circle cx="112" cy="13" r="4"  fill="none" stroke="rgba(110,52,0,0.42)" strokeWidth="1.5" />
+                    <circle cx="128" cy="20" r="4.5" fill="none" stroke="rgba(110,52,0,0.44)" strokeWidth="1.5" />
+                    {/* Organic pores — row 2 */}
+                    <circle cx="16" cy="34" r="4"  fill="none" stroke="rgba(110,52,0,0.40)" strokeWidth="1.5" />
+                    <circle cx="36" cy="38" r="6"  fill="none" stroke="rgba(110,52,0,0.46)" strokeWidth="2" />
+                    <circle cx="56" cy="42" r="4"  fill="none" stroke="rgba(110,52,0,0.42)" strokeWidth="1.5" />
+                    <circle cx="72" cy="34" r="5.5" fill="none" stroke="rgba(110,52,0,0.46)" strokeWidth="2" />
+                    <circle cx="90" cy="40" r="4.5" fill="none" stroke="rgba(110,52,0,0.44)" strokeWidth="1.5" />
+                    <circle cx="108" cy="34" r="5" fill="none" stroke="rgba(110,52,0,0.46)" strokeWidth="2" />
+                    <circle cx="126" cy="38" r="4" fill="none" stroke="rgba(110,52,0,0.42)" strokeWidth="1.5" />
+                    {/* Organic pores — row 3 */}
+                    <circle cx="28" cy="50" r="5"   fill="none" stroke="rgba(110,52,0,0.44)" strokeWidth="2" />
+                    <circle cx="50" cy="52" r="4"   fill="none" stroke="rgba(110,52,0,0.42)" strokeWidth="1.5" />
+                    <circle cx="68" cy="50" r="5.5" fill="none" stroke="rgba(110,52,0,0.46)" strokeWidth="2" />
+                    <circle cx="88" cy="54" r="4"   fill="none" stroke="rgba(110,52,0,0.42)" strokeWidth="1.5" />
+                    <circle cx="106" cy="50" r="5"  fill="none" stroke="rgba(110,52,0,0.44)" strokeWidth="2" />
+                    <circle cx="124" cy="52" r="4.5" fill="none" stroke="rgba(110,52,0,0.44)" strokeWidth="1.5" />
+                    {/* Wet shine overlay */}
+                    <rect x="8" y="6" width="134" height="54" rx="12" fill="url(#sp-shine)" />
+                    {/* Wet water sheen */}
+                    <rect x="8" y="6" width="134" height="54" rx="12" fill="url(#sp-wet)" opacity="0.6" />
+                    {/* Scrub pad */}
+                    <rect x="8" y="56" width="134" height="24" rx="5" fill="url(#sp-scrub)" />
+                    {/* Scrub fibers */}
+                    {[18,28,38,48,58,68,78,88,98,108,118,128].map(x => (
+                      <line key={x} x1={x} y1="60" x2={x} y2="78" stroke="rgba(0,0,0,0.28)" strokeWidth="1.5" />
                     ))}
-                    {/* Highlight */}
-                    <div style={{
-                      position: "absolute",
-                      top: 6, left: 10, right: 10, height: 6,
-                      background: "rgba(255,255,255,0.3)",
-                      borderRadius: 6,
-                    }} />
-                  </div>
-                  {/* Scrubby bottom */}
-                  <div style={{
-                    position: "absolute",
-                    bottom: 0, left: 0, right: 0,
-                    height: 28,
-                    background: "linear-gradient(180deg, #2D6A3F 0%, #17421F 100%)",
-                    borderRadius: "2px 2px 10px 10px",
-                    overflow: "hidden",
-                    boxShadow: "0 6px 18px rgba(0,0,0,0.5)",
-                  }}>
-                    {[7,19,31,43,55,67,79,91,103].map(x => (
-                      <div key={x} style={{
-                        position: "absolute",
-                        top: 0, bottom: 0,
-                        width: 1.5,
-                        left: x,
-                        background: "rgba(0,0,0,0.3)",
-                      }} />
-                    ))}
-                    <div style={{
-                      position: "absolute",
-                      bottom: 0, left: 0, right: 0,
-                      height: 7,
-                      background: "rgba(255,255,255,0.12)",
-                    }} />
-                  </div>
-                </div>
+                    {/* Foam highlight at scrub base */}
+                    <rect x="8" y="77" width="134" height="3" rx="1.5" fill="rgba(210,255,225,0.22)" />
+                  </g>
+                </svg>
               </div>
 
               {/* Counter surface */}
