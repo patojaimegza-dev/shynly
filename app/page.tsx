@@ -62,7 +62,7 @@ export default function Home() {
         transition: "opacity 1s ease 0.3s",
       }}>
         <Image src="/logo-oscuro.png" alt="Shynly" width={110} height={34}
-          style={{ objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.9 }} />
+          style={{ objectFit: "contain", opacity: 0.95 }} />
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <a href="#services" style={{ fontSize: 14, color: "rgba(245,245,240,0.5)", textDecoration: "none", transition: "color 0.2s" }}
             onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#F5F5F0"}
@@ -86,22 +86,10 @@ export default function Home() {
         overflow: "hidden",
         background: "radial-gradient(ellipse 100% 90% at 65% 50%, #0A3D2A 0%, #050F09 65%)",
       }}>
-        {/* Background photo: clean home */}
-        <div style={{
-          position: "absolute", inset: 0, zIndex: 0,
-          opacity: visible ? 0.18 : 0,
-          transition: "opacity 2s ease 0.5s",
-        }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80&fit=crop"
-            alt=""
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
-          />
-          <div style={{
-            position: "absolute", inset: 0,
-            background: "linear-gradient(to right, rgba(5,15,9,0.95) 40%, rgba(5,15,9,0.4) 100%)",
-          }} />
+        {/* Atmospheric gradient blobs */}
+        <div style={{ position: "absolute", inset: 0, zIndex: 0, overflow: "hidden" }}>
+          <div style={{ position: "absolute", width: 800, height: 800, top: "-10%", right: "-5%", borderRadius: "50%", background: "radial-gradient(circle, rgba(61,214,140,0.07) 0%, transparent 65%)", filter: "blur(60px)" }} />
+          <div style={{ position: "absolute", width: 500, height: 500, bottom: "5%", left: "30%", borderRadius: "50%", background: "radial-gradient(circle, rgba(61,214,140,0.05) 0%, transparent 70%)", filter: "blur(80px)" }} />
         </div>
 
         {/* Left text */}
@@ -180,10 +168,10 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Right: product photo */}
+        {/* Right: decorative visual */}
         <div style={{
           position: "absolute",
-          right: "5%",
+          right: "6%",
           top: "50%",
           transform: "translateY(-50%)",
           zIndex: 5,
@@ -191,32 +179,57 @@ export default function Home() {
           transition: "opacity 1.4s ease 0.8s",
           pointerEvents: "none",
         }}>
-          <div className="float-anim" style={{
-            position: "relative",
-            width: "clamp(260px, 26vw, 400px)",
-          }}>
-            <div style={{
-              position: "absolute", inset: "-20%",
-              background: "radial-gradient(circle, rgba(61,214,140,0.18) 0%, transparent 65%)",
-              borderRadius: "50%",
-              filter: "blur(50px)",
-              zIndex: 0,
-            }} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://images.unsplash.com/photo-1584736328868-50a5d2a2a6e4?w=800&q=90&fit=crop"
-              alt="Cleaning product"
-              style={{
-                position: "relative", zIndex: 1,
-                width: "100%",
-                borderRadius: 24,
-                objectFit: "cover",
-                height: "clamp(360px, 36vw, 540px)",
-                filter: "contrast(1.05) saturate(0.85)",
-                maskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
-                WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
-              }}
-            />
+          <div className="float-anim">
+            <svg width="380" height="460" viewBox="0 0 380 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="rgba(61,214,140,0.12)" />
+                  <stop offset="100%" stopColor="rgba(61,214,140,0)" />
+                </radialGradient>
+                <radialGradient id="circleGrad" cx="40%" cy="35%" r="60%">
+                  <stop offset="0%" stopColor="rgba(61,214,140,0.18)" />
+                  <stop offset="100%" stopColor="rgba(61,214,140,0.04)" />
+                </radialGradient>
+              </defs>
+
+              {/* Glow background */}
+              <ellipse cx="190" cy="230" rx="200" ry="230" fill="url(#bgGlow)" />
+
+              {/* Large circle — main element */}
+              <circle cx="210" cy="220" r="160" fill="url(#circleGrad)" stroke="rgba(61,214,140,0.15)" strokeWidth="1" />
+              <circle cx="210" cy="220" r="130" fill="none" stroke="rgba(61,214,140,0.08)" strokeWidth="1" />
+
+              {/* Sparkle / star — center */}
+              <g transform="translate(190, 200)">
+                <path d="M20 0 L23 15 L38 20 L23 25 L20 40 L17 25 L2 20 L17 15 Z" fill="rgba(61,214,140,0.9)" />
+                <path d="M20 6 L22 14 L30 16 L22 18 L20 26 L18 18 L10 16 L18 14 Z" fill="rgba(61,214,140,1)" />
+              </g>
+
+              {/* Small sparkles */}
+              <path d="M310 90 L312 97 L319 99 L312 101 L310 108 L308 101 L301 99 L308 97 Z" fill="rgba(61,214,140,0.5)" />
+              <path d="M80 310 L82 316 L88 318 L82 320 L80 326 L78 320 L72 318 L78 316 Z" fill="rgba(61,214,140,0.4)" />
+              <path d="M340 300 L341 304 L345 305 L341 306 L340 310 L339 306 L335 305 L339 304 Z" fill="rgba(61,214,140,0.35)" />
+              <path d="M50 140 L51 144 L55 145 L51 146 L50 150 L49 146 L45 145 L49 144 Z" fill="rgba(61,214,140,0.3)" />
+
+              {/* Floating dots */}
+              <circle cx="330" cy="160" r="6" fill="rgba(61,214,140,0.5)" />
+              <circle cx="60" cy="260" r="4" fill="rgba(61,214,140,0.35)" />
+              <circle cx="355" cy="340" r="3" fill="rgba(61,214,140,0.25)" />
+              <circle cx="130" cy="60" r="5" fill="rgba(61,214,140,0.3)" />
+              <circle cx="285" cy="380" r="4" fill="rgba(61,214,140,0.2)" />
+
+              {/* Clean-home icon inside circle — house lines */}
+              <g opacity="0.3" stroke="rgba(61,214,140,1)" strokeWidth="1.5" fill="none">
+                <path d="M160 240 L210 200 L260 240 L260 280 L160 280 Z" />
+                <rect x="192" y="254" width="36" height="26" rx="2" />
+                <line x1="210" y1="254" x2="210" y2="280" />
+                <path d="M180 240 L180 230" />
+                <path d="M240 240 L240 230" />
+              </g>
+
+              {/* Orbit ring */}
+              <circle cx="210" cy="220" r="175" fill="none" stroke="rgba(61,214,140,0.05)" strokeWidth="1" strokeDasharray="4 8" />
+            </svg>
           </div>
         </div>
 
@@ -374,7 +387,7 @@ export default function Home() {
         gap: 16,
       }}>
         <Image src="/logo-oscuro.png" alt="Shynly" width={80} height={26}
-          style={{ objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.25 }} />
+          style={{ objectFit: "contain", opacity: 0.3 }} />
         <span style={{ fontSize: 13, color: "rgba(245,245,240,0.2)" }}>© 2026 Shynly · Dallas, TX</span>
       </footer>
 
