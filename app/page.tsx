@@ -93,59 +93,64 @@ function Sponge3D() {
 // ── Realistic stains on a marble counter ─────────────────────────
 function paintStains(ctx: CanvasRenderingContext2D, w: number, h: number) {
   ctx.globalCompositeOperation = "source-over";
-  // Base grime haze — lighter, more realistic
+  // Base grime haze
   const base = ctx.createLinearGradient(0, 0, w, h);
-  base.addColorStop(0,   "rgba(90,62,30,0.55)");
-  base.addColorStop(0.5, "rgba(70,48,20,0.45)");
-  base.addColorStop(1,   "rgba(80,55,25,0.52)");
+  base.addColorStop(0,   "rgba(85,58,26,0.52)");
+  base.addColorStop(0.5, "rgba(68,45,18,0.42)");
+  base.addColorStop(1,   "rgba(78,52,22,0.50)");
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, w, h);
 
-  // Coffee / tea rings
+  // Apply blur so stains blend naturally into the photo texture
+  ctx.filter = "blur(2px)";
+
+  // Coffee / tea rings — irregular, like a real mug left behind
   const rings: [number,number,number][] = [
-    [w*0.18, h*0.25, 48], [w*0.72, h*0.35, 42],
-    [w*0.45, h*0.68, 36], [w*0.85, h*0.60, 52],
-    [w*0.30, h*0.78, 30], [w*0.62, h*0.20, 44],
+    [w*0.18, h*0.28, 46], [w*0.73, h*0.34, 40],
+    [w*0.44, h*0.70, 34], [w*0.86, h*0.58, 50],
+    [w*0.29, h*0.80, 28], [w*0.60, h*0.18, 42],
   ];
   rings.forEach(([cx,cy,r]) => {
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
-    ctx.lineWidth = 4 + Math.random()*3;
-    ctx.strokeStyle = "rgba(55,30,8,0.55)";
+    ctx.lineWidth = 3.5 + Math.random()*3;
+    ctx.strokeStyle = "rgba(52,27,6,0.68)";
     ctx.stroke();
-    // inner partial ring
-    ctx.beginPath(); ctx.arc(cx+4, cy-4, r*0.7, 0, Math.PI*1.6);
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "rgba(55,30,8,0.3)";
+    ctx.beginPath(); ctx.arc(cx+5, cy-5, r*0.68, 0.2, Math.PI*1.5);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(52,27,6,0.35)";
     ctx.stroke();
   });
 
-  // Grease splash spots
+  // Grease splash spots — soft, semi-transparent
   for (let i = 0; i < 14; i++) {
     const x = Math.random()*w;
     const y = Math.random()*h;
-    const r = 6 + Math.random()*22;
+    const r = 7 + Math.random()*26;
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, "rgba(60,35,10,0.60)");
-    g.addColorStop(0.5,"rgba(50,28,8,0.40)");
-    g.addColorStop(1,  "rgba(0,0,0,0)");
+    g.addColorStop(0,    "rgba(58,32,8,0.68)");
+    g.addColorStop(0.5,  "rgba(48,26,6,0.42)");
+    g.addColorStop(1,    "rgba(0,0,0,0)");
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
   }
 
-  // Water stain ovals (lighter, dried mineral)
-  for (let i = 0; i < 8; i++) {
+  // Water / mineral stain ovals — faint, dried look
+  for (let i = 0; i < 9; i++) {
     const x = Math.random()*w;
     const y = Math.random()*h;
-    const rx = 14 + Math.random()*30;
-    const ry = rx * (0.5 + Math.random()*0.4);
+    const rx = 16 + Math.random()*34;
+    const ry = rx * (0.45 + Math.random()*0.4);
     ctx.beginPath(); ctx.ellipse(x, y, rx, ry, Math.random()*Math.PI, 0, Math.PI*2);
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "rgba(140,110,70,0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(135,105,65,0.42)";
     ctx.stroke();
   }
 
-  // Fine dust haze
-  ctx.fillStyle = "rgba(80,52,20,0.08)";
+  // Reset blur
+  ctx.filter = "none";
+
+  // Final light dust haze
+  ctx.fillStyle = "rgba(78,50,18,0.07)";
   ctx.fillRect(0, 0, w, h);
 }
 
@@ -220,8 +225,8 @@ export default function Home() {
 
         // Erase with 3 overlapping passes for a natural wet-wipe look
         ctx.globalCompositeOperation = "destination-out";
-        [[0, 1], [-22, 0.65], [22, 0.65]].forEach(([dy, alpha]) => {
-          const r = 62;
+        [[0, 1], [-28, 0.62], [28, 0.62]].forEach(([dy, alpha]) => {
+          const r = 80;
           const g = ctx.createRadialGradient(px, py+dy, 0, px, py+dy, r);
           g.addColorStop(0,    `rgba(0,0,0,${alpha})`);
           g.addColorStop(0.55, `rgba(0,0,0,${alpha*0.9})`);
@@ -351,9 +356,9 @@ export default function Home() {
               <div ref={areaRef} style={{ position: "absolute", inset: 0 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=1600&q=85&auto=format&fit=crop"
+                  src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&q=85&auto=format&fit=crop&crop=bottom"
                   alt="marble counter"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 40%" }}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center bottom" }}
                   draggable={false}
                 />
                 {/* Slight warm overlay so it reads warmer / more "kitchen" */}
@@ -371,7 +376,7 @@ export default function Home() {
                 position: "absolute",
                 left: sponge.x, top: sponge.y,
                 transform: `translate(-50%, -50%) rotate(${sponge.dir > 0 ? -8 : 172}deg) scaleY(0.88)`,
-                width: "clamp(72px, 7vw, 110px)",
+                width: "clamp(100px, 10vw, 155px)",
                 pointerEvents: "none",
                 filter: "drop-shadow(0 10px 22px rgba(0,0,0,0.5)) drop-shadow(0 3px 6px rgba(0,0,0,0.25))",
                 zIndex: 10,
