@@ -4,27 +4,23 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-// Bright warm kitchen with natural light — no gloves
 const KITCHEN_PHOTO = "https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=1600&q=80&auto=format&fit=crop";
 
 const SERVICES = [
   {
-    name: "Standard Clean",
-    tag: "Recurring",
+    name: "Standard Clean",   tag: "Recurring",
     desc: "Every room, every surface. Regular maintenance that keeps your home consistently spotless.",
     detail: "Kitchen · Bathrooms · Bedrooms · Living Areas · Dusting · Vacuuming",
     price: "From $96",
   },
   {
-    name: "Deep Clean",
-    tag: "Thorough",
+    name: "Deep Clean",       tag: "Thorough",
     desc: "Every corner, inside appliances, baseboards, blinds. The full reset your home deserves.",
     detail: "Everything in Standard + Oven · Fridge · Blinds · Baseboards · Window tracks",
     price: "From $144",
   },
   {
-    name: "Move-Out Clean",
-    tag: "Complete",
+    name: "Move-Out Clean",   tag: "Complete",
     desc: "Landlord-inspection ready. Get your full deposit back — guaranteed.",
     detail: "Full property + Inside cabinets · Walls · Window tracks · Deep bathroom scrub",
     price: "From $168",
@@ -38,26 +34,133 @@ const AREAS = [
 ];
 
 const SWEEP_ROWS = [
-  { x0: 0.08, x1: 0.92, y: 0.28 },
-  { x0: 0.92, x1: 0.08, y: 0.52 },
-  { x0: 0.08, x1: 0.92, y: 0.76 },
+  { x0: 0.07, x1: 0.93, y: 0.26 },
+  { x0: 0.93, x1: 0.07, y: 0.52 },
+  { x0: 0.07, x1: 0.93, y: 0.76 },
 ];
-const ROW_DURATION  = 2800;
-const ROW_PAUSE     = 500;
-const RESTART_PAUSE = 3200;
+const ROW_DUR     = 2800;
+const ROW_PAUSE   = 550;
+const RESTART_P   = 3000;
+
+// ── Realistic 3D sponge SVG ───────────────────────────────────────
+function Sponge3D() {
+  return (
+    <svg viewBox="0 0 148 88" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", overflow: "visible" }}>
+      {/* Cast shadow on counter */}
+      <ellipse cx="74" cy="86" rx="66" ry="7" fill="rgba(0,0,0,0.28)" />
+
+      {/* Green scrubber pad — bottom */}
+      <rect x="6"  y="50" width="136" height="30" rx="8" fill="#1A5E28" />
+      <rect x="6"  y="50" width="136" height="12" rx="4" fill="#236B30" />
+      {/* Scrubber vertical ridges */}
+      {[18,30,42,54,66,78,90,102,114,126].map(x => (
+        <rect key={x} x={x} y="50" width="6" height="30" rx="2" fill="rgba(0,0,0,0.12)" />
+      ))}
+      {/* Scrubber top highlight */}
+      <rect x="6"  y="50" width="136" height="5"  rx="3" fill="rgba(255,255,255,0.14)" />
+
+      {/* Yellow foam body */}
+      <rect x="3"  y="8"  width="142" height="52" rx="11" fill="#D4890A" />
+      {/* Foam main face */}
+      <rect x="3"  y="8"  width="142" height="46" rx="11" fill="#F9C61E" />
+      {/* Foam top highlight band */}
+      <rect x="10" y="10" width="126" height="16" rx="7"  fill="rgba(255,255,255,0.38)" />
+      {/* Foam secondary highlight */}
+      <rect x="10" y="10" width="52"  height="6"  rx="3"  fill="rgba(255,255,255,0.22)" />
+
+      {/* Pores — irregular ellipses for texture */}
+      {([
+        [22,22,5,3.5],[44,18,4,3],[68,24,6,4],[92,20,5,3.5],[116,22,5,3.5],[134,18,4,3],
+        [15,36,4,3],[36,32,5,3.5],[58,38,6,4],[80,34,4,3],[104,38,5,3.5],[126,36,4,3],
+        [28,48,4,3],[52,48,5,3.5],[76,50,4,3],[100,48,5,3.5],[120,46,4,3],
+      ] as [number,number,number,number][]).map(([cx,cy,rx,ry],i) => (
+        <ellipse key={i} cx={cx} cy={cy} rx={rx} ry={ry} fill="rgba(0,0,0,0.13)" />
+      ))}
+
+      {/* Left-side 3D depth face */}
+      <rect x="3"  y="8"  width="12"  height="52" rx="4" fill="rgba(0,0,0,0.08)"  />
+      {/* Right-side darker edge */}
+      <rect x="133" y="8" width="12"  height="52" rx="4" fill="rgba(0,0,0,0.12)"  />
+      {/* Bottom foam/scrubber junction shadow */}
+      <rect x="3"  y="50" width="142" height="8"  rx="0" fill="rgba(0,0,0,0.10)" />
+
+      {/* Wet sheen on leading left edge */}
+      <rect x="3"  y="8"  width="18"  height="52" rx="8" fill="rgba(255,255,255,0.18)" />
+    </svg>
+  );
+}
+
+// ── Realistic stains on a marble counter ─────────────────────────
+function paintStains(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  ctx.globalCompositeOperation = "source-over";
+  // Base grime haze — lighter, more realistic
+  const base = ctx.createLinearGradient(0, 0, w, h);
+  base.addColorStop(0,   "rgba(90,62,30,0.55)");
+  base.addColorStop(0.5, "rgba(70,48,20,0.45)");
+  base.addColorStop(1,   "rgba(80,55,25,0.52)");
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, w, h);
+
+  // Coffee / tea rings
+  const rings: [number,number,number][] = [
+    [w*0.18, h*0.25, 48], [w*0.72, h*0.35, 42],
+    [w*0.45, h*0.68, 36], [w*0.85, h*0.60, 52],
+    [w*0.30, h*0.78, 30], [w*0.62, h*0.20, 44],
+  ];
+  rings.forEach(([cx,cy,r]) => {
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
+    ctx.lineWidth = 4 + Math.random()*3;
+    ctx.strokeStyle = "rgba(55,30,8,0.55)";
+    ctx.stroke();
+    // inner partial ring
+    ctx.beginPath(); ctx.arc(cx+4, cy-4, r*0.7, 0, Math.PI*1.6);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(55,30,8,0.3)";
+    ctx.stroke();
+  });
+
+  // Grease splash spots
+  for (let i = 0; i < 14; i++) {
+    const x = Math.random()*w;
+    const y = Math.random()*h;
+    const r = 6 + Math.random()*22;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, "rgba(60,35,10,0.60)");
+    g.addColorStop(0.5,"rgba(50,28,8,0.40)");
+    g.addColorStop(1,  "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+  }
+
+  // Water stain ovals (lighter, dried mineral)
+  for (let i = 0; i < 8; i++) {
+    const x = Math.random()*w;
+    const y = Math.random()*h;
+    const rx = 14 + Math.random()*30;
+    const ry = rx * (0.5 + Math.random()*0.4);
+    ctx.beginPath(); ctx.ellipse(x, y, rx, ry, Math.random()*Math.PI, 0, Math.PI*2);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(140,110,70,0.35)";
+    ctx.stroke();
+  }
+
+  // Fine dust haze
+  ctx.fillStyle = "rgba(80,52,20,0.08)";
+  ctx.fillRect(0, 0, w, h);
+}
 
 export default function Home() {
-  const [showIntro, setShowIntro]   = useState(true);
-  const [introFade, setIntroFade]   = useState(false);
-  const [scrolled,  setScrolled]    = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
+  const [introFade, setIntroFade] = useState(false);
+  const [scrolled,  setScrolled]  = useState(false);
 
-  const canvasRef    = useRef<HTMLCanvasElement>(null);
-  const wipeAreaRef  = useRef<HTMLDivElement>(null);
-  const rafRef       = useRef<number>(0);
-  const startTimeRef = useRef<number>(0);
-  const [spongePos, setSpongePos] = useState({ x: -200, y: -200 });
+  const canvasRef   = useRef<HTMLCanvasElement>(null);
+  const areaRef     = useRef<HTMLDivElement>(null);
+  const rafRef      = useRef<number>(0);
+  const startRef    = useRef<number>(0);
+  const [sponge, setSponge] = useState({ x: -300, y: -300, dir: 1 });
 
-  // Intro fade
+  // Intro
   useEffect(() => {
     const t1 = setTimeout(() => setIntroFade(true), 1800);
     const t2 = setTimeout(() => setShowIntro(false), 2600);
@@ -66,95 +169,85 @@ export default function Home() {
 
   // Scroll-aware nav
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const fn = () => setScrolled(window.scrollY > 60);
+    window.addEventListener("scroll", fn, { passive: true });
+    return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  const fillDirty = useCallback(() => {
+  // Init dirty canvas — size from actual rendered element
+  const initCanvas = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const area   = areaRef.current;
+    if (!canvas || !area) return;
+    const { width, height } = area.getBoundingClientRect();
+    canvas.width  = Math.round(width)  || 1200;
+    canvas.height = Math.round(height) || 400;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    canvas.width  = canvas.offsetWidth  || 800;
-    canvas.height = canvas.offsetHeight || 320;
-    ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "rgba(72,46,24,0.70)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    for (let i = 0; i < 22; i++) {
-      const x = Math.random() * canvas.width;
-      const y = Math.random() * canvas.height;
-      const r = 18 + Math.random() * 65;
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, `rgba(${48 + Math.floor(Math.random()*36)},${28 + Math.floor(Math.random()*18)},8,0.6)`);
-      g.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-    }
+    paintStains(ctx, canvas.width, canvas.height);
   }, []);
 
+  // Auto-wipe animation
   const runSweep = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    fillDirty();
-    startTimeRef.current = performance.now();
-    const totalRows = SWEEP_ROWS.length;
+    if (!canvas || canvas.width < 10) return;
+    initCanvas();
+    startRef.current = performance.now();
+    const nRows = SWEEP_ROWS.length;
 
     const tick = (now: number) => {
-      const elapsed = now - startTimeRef.current;
+      const elapsed = now - startRef.current;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      let rowIdx = -1;
-      let rowT   = 0;
-      for (let i = 0; i < totalRows; i++) {
-        const rowStart = i * (ROW_DURATION + ROW_PAUSE);
-        const rowEnd   = rowStart + ROW_DURATION;
-        if (elapsed >= rowStart && elapsed < rowEnd) {
-          rowIdx = i;
-          rowT   = (elapsed - rowStart) / ROW_DURATION;
-          break;
-        }
+      let rowIdx = -1, rowT = 0;
+      for (let i = 0; i < nRows; i++) {
+        const rs = i * (ROW_DUR + ROW_PAUSE);
+        const re = rs + ROW_DUR;
+        if (elapsed >= rs && elapsed < re) { rowIdx = i; rowT = (elapsed - rs) / ROW_DUR; break; }
       }
 
-      const totalTime = totalRows * (ROW_DURATION + ROW_PAUSE) + RESTART_PAUSE;
-      if (elapsed >= totalTime) {
-        rafRef.current = requestAnimationFrame(() => runSweep());
-        return;
-      }
+      const total = nRows * (ROW_DUR + ROW_PAUSE) + RESTART_P;
+      if (elapsed >= total) { rafRef.current = requestAnimationFrame(() => runSweep()); return; }
 
       if (rowIdx >= 0) {
-        const sr    = SWEEP_ROWS[rowIdx];
-        const eased = rowT < 0.5 ? 2*rowT*rowT : -1+(4-2*rowT)*rowT;
-        const px    = (sr.x0 + (sr.x1 - sr.x0) * eased) * canvas.width;
-        const py    = sr.y * canvas.height;
-        setSpongePos({ x: px, y: py });
+        const sr = SWEEP_ROWS[rowIdx];
+        const e  = rowT < 0.5 ? 2*rowT*rowT : -1+(4-2*rowT)*rowT; // ease in-out
+        const px = (sr.x0 + (sr.x1 - sr.x0)*e) * canvas.width;
+        const py = sr.y * canvas.height;
+        const dir = sr.x1 > sr.x0 ? 1 : -1;
+        setSponge({ x: px, y: py, dir });
+
+        // Erase with 3 overlapping passes for a natural wet-wipe look
         ctx.globalCompositeOperation = "destination-out";
-        const radius = 56;
-        const grd = ctx.createRadialGradient(px, py, 0, px, py, radius);
-        grd.addColorStop(0,    "rgba(0,0,0,1)");
-        grd.addColorStop(0.65, "rgba(0,0,0,0.9)");
-        grd.addColorStop(1,    "rgba(0,0,0,0)");
-        ctx.fillStyle = grd;
-        ctx.beginPath(); ctx.arc(px, py, radius, 0, Math.PI*2); ctx.fill();
+        [[0, 1], [-22, 0.65], [22, 0.65]].forEach(([dy, alpha]) => {
+          const r = 62;
+          const g = ctx.createRadialGradient(px, py+dy, 0, px, py+dy, r);
+          g.addColorStop(0,    `rgba(0,0,0,${alpha})`);
+          g.addColorStop(0.55, `rgba(0,0,0,${alpha*0.9})`);
+          g.addColorStop(1,    "rgba(0,0,0,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(px, py+dy, r, 0, Math.PI*2); ctx.fill();
+        });
         ctx.globalCompositeOperation = "source-over";
       } else {
-        setSpongePos({ x: -200, y: -200 });
+        setSponge({ x: -300, y: -300, dir: 1 });
       }
       rafRef.current = requestAnimationFrame(tick);
     };
     rafRef.current = requestAnimationFrame(tick);
-  }, [fillDirty]);
+  }, [initCanvas]);
 
   useEffect(() => {
-    const t = setTimeout(() => runSweep(), 400);
+    // Wait for layout to settle
+    const t = setTimeout(() => runSweep(), 600);
     return () => { clearTimeout(t); cancelAnimationFrame(rafRef.current); };
   }, [runSweep]);
 
   return (
     <div style={{ background: "var(--bg)" }}>
 
-      {/* ═══ INTRO SPLASH ══════════════════════════════════ */}
+      {/* INTRO SPLASH */}
       {showIntro && (
         <div style={{
           position: "fixed", inset: 0, zIndex: 100,
@@ -172,14 +265,12 @@ export default function Home() {
           }}>
             <Image src="/logo-nav.svg" alt="Shynly" width={160} height={56} style={{ objectFit: "contain" }} />
             <div style={{ width: 32, height: 2, background: "var(--coral)", borderRadius: 2 }} />
-            <span style={{ fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--muted)" }}>
-              Dallas, TX
-            </span>
+            <span style={{ fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--muted)" }}>Dallas, TX</span>
           </div>
         </div>
       )}
 
-      {/* ═══ NAV — transparent, over hero ═════════════════ */}
+      {/* NAV — transparent until scroll */}
       <nav style={{
         position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
         display: "flex", alignItems: "center", justifyContent: "space-between",
@@ -189,158 +280,100 @@ export default function Home() {
         borderBottom: scrolled ? "1px solid rgba(30,26,23,0.07)" : "none",
         transition: "background 0.4s ease, border-color 0.4s ease",
       }}>
-        <Image
-          src="/logo-nav.svg"
-          alt="Shynly"
-          width={110}
-          height={38}
-          style={{
-            objectFit: "contain",
-            filter: scrolled ? "none" : "brightness(0) invert(1)",
-            transition: "filter 0.4s ease",
-          }}
-        />
+        <Image src="/logo-nav.svg" alt="Shynly" width={110} height={38} style={{
+          objectFit: "contain",
+          filter: scrolled ? "none" : "brightness(0) invert(1)",
+          transition: "filter 0.4s ease",
+        }} />
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <a href="#services" style={{
-            fontSize: 14,
-            color: scrolled ? "var(--muted)" : "rgba(255,255,255,0.78)",
-            textDecoration: "none",
-            transition: "color 0.4s",
-          }}>Services</a>
-          <a href="#areas" style={{
-            fontSize: 14,
-            color: scrolled ? "var(--muted)" : "rgba(255,255,255,0.78)",
-            textDecoration: "none",
-            transition: "color 0.4s",
-          }}>Areas</a>
-          <Link
-            href="/book"
-            style={{
-              fontSize: 13,
-              padding: "10px 22px",
-              borderRadius: 100,
-              background: scrolled ? "var(--coral)" : "rgba(255,255,255,0.18)",
-              color: "#fff",
-              textDecoration: "none",
-              backdropFilter: scrolled ? "none" : "blur(8px)",
-              border: scrolled ? "none" : "1px solid rgba(255,255,255,0.3)",
-              transition: "background 0.4s, border 0.4s",
-            }}
-          >
-            Get a quote
-          </Link>
+          {["#services:Services","#areas:Areas"].map(item => {
+            const [href, label] = item.split(":");
+            return (
+              <a key={href} href={href} style={{ fontSize: 14, color: scrolled ? "var(--muted)" : "rgba(255,255,255,0.78)", textDecoration: "none", transition: "color 0.4s" }}>{label}</a>
+            );
+          })}
+          <Link href="/book" style={{
+            fontSize: 13, padding: "10px 22px", borderRadius: 100,
+            background: scrolled ? "var(--coral)" : "rgba(255,255,255,0.18)",
+            color: "#fff", textDecoration: "none",
+            border: scrolled ? "none" : "1px solid rgba(255,255,255,0.3)",
+            transition: "background 0.4s, border 0.4s",
+          }}>Get a quote</Link>
         </div>
       </nav>
 
-      {/* ═══ HERO — photo goes to very top ════════════════ */}
+      {/* HERO */}
       <section style={{ height: "100vh", position: "relative", overflow: "hidden", display: "flex", alignItems: "center" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={KITCHEN_PHOTO}
-          alt=""
-          style={{
-            position: "absolute", inset: 0,
-            width: "100%", height: "100%",
-            objectFit: "cover", objectPosition: "center",
-            filter: "brightness(0.68)",
-          }}
-        />
-        <div style={{
-          position: "absolute", inset: 0,
-          background: "linear-gradient(90deg, rgba(12,8,5,0.68) 0%, rgba(12,8,5,0.25) 55%, transparent 100%)",
-        }} />
-        <div style={{
-          position: "absolute", bottom: 0, left: 0, right: 0, height: 160,
-          background: "linear-gradient(to bottom, transparent, rgba(250,247,242,0.95))",
-        }} />
-
-        <div style={{
-          position: "relative", zIndex: 2,
-          padding: "0 72px", maxWidth: 680,
-          opacity: showIntro ? 0 : 1,
-          transform: showIntro ? "translateY(20px)" : "none",
-          transition: "opacity 0.9s ease 0.3s, transform 0.9s ease 0.3s",
-        }}>
-          <div style={{ fontSize: 11, letterSpacing: "0.22em", color: "rgba(255,255,255,0.5)", textTransform: "uppercase", marginBottom: 20 }}>
-            Residential cleaning · Dallas, TX
-          </div>
-          <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(52px, 6vw, 88px)", fontWeight: 400, lineHeight: 1.02, letterSpacing: "-1px", color: "#fff", marginBottom: 10 }}>
-            A cleaner home,
-          </h1>
-          <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(52px, 6vw, 88px)", fontWeight: 700, fontStyle: "italic", lineHeight: 1.02, letterSpacing: "-1px", color: "#fff", marginBottom: 32 }}>
-            this week.
-          </h1>
-          <Link href="/book" style={{ display: "inline-block", background: "var(--coral)", color: "#fff", borderRadius: 100, padding: "15px 32px", fontSize: 15, fontWeight: 500, textDecoration: "none" }}>
-            Get a quote →
-          </Link>
+        <img src={KITCHEN_PHOTO} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", filter: "brightness(0.68)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(12,8,5,0.68) 0%, rgba(12,8,5,0.25) 55%, transparent 100%)" }} />
+        <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 160, background: "linear-gradient(to bottom, transparent, rgba(250,247,242,0.95))" }} />
+        <div style={{ position: "relative", zIndex: 2, padding: "0 72px", maxWidth: 680, opacity: showIntro ? 0 : 1, transform: showIntro ? "translateY(20px)" : "none", transition: "opacity 0.9s ease 0.3s, transform 0.9s ease 0.3s" }}>
+          <div style={{ fontSize: 11, letterSpacing: "0.22em", color: "rgba(255,255,255,0.5)", textTransform: "uppercase", marginBottom: 20 }}>Residential cleaning · Dallas, TX</div>
+          <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(52px, 6vw, 88px)", fontWeight: 400, lineHeight: 1.02, letterSpacing: "-1px", color: "#fff", marginBottom: 10 }}>A cleaner home,</h1>
+          <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(52px, 6vw, 88px)", fontWeight: 700, fontStyle: "italic", lineHeight: 1.02, letterSpacing: "-1px", color: "#fff", marginBottom: 32 }}>this week.</h1>
+          <Link href="/book" style={{ display: "inline-block", background: "var(--coral)", color: "#fff", borderRadius: 100, padding: "15px 32px", fontSize: 15, fontWeight: 500, textDecoration: "none" }}>Get a quote →</Link>
         </div>
-
-        <div style={{
-          position: "absolute", bottom: 32, left: "50%", transform: "translateX(-50%)",
-          display: "flex", flexDirection: "column", alignItems: "center", gap: 8,
-          opacity: showIntro ? 0 : 0.4, transition: "opacity 1s ease 1.2s",
-        }}>
+        <div style={{ position: "absolute", bottom: 32, left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, opacity: showIntro ? 0 : 0.4, transition: "opacity 1s ease 1.2s" }}>
           <div style={{ width: 1, height: 48, background: "var(--text)" }} />
           <span style={{ fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--text)" }}>Scroll</span>
         </div>
       </section>
 
-      {/* ═══ SPONGE WIPE — Auto-animated ══════════════════ */}
+      {/* SPONGE WIPE — marble counter */}
       <section style={{ padding: "96px 0 0", background: "var(--bg)" }}>
         <div style={{ textAlign: "center", marginBottom: 40, padding: "0 48px" }}>
           <div style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 14 }}>The difference</div>
-          <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(34px, 4vw, 54px)", fontWeight: 400, letterSpacing: "-0.5px", lineHeight: 1.1 }}>
-            Watch the mess disappear.
-          </h2>
+          <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(34px, 4vw, 54px)", fontWeight: 400, letterSpacing: "-0.5px", lineHeight: 1.1 }}>Watch the mess disappear.</h2>
         </div>
 
-        <div
-          ref={wipeAreaRef}
-          style={{ position: "relative", width: "100%", height: "clamp(260px, 42vw, 560px)", overflow: "hidden", userSelect: "none" }}
-        >
-          {/* Clean marble surface */}
-          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(170deg, #F8F5F0 0%, #EDE8E0 100%)" }}>
-            <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.22 }} viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
-              <path d="M0 120 Q300 80 600 180 T1200 150" fill="none" stroke="#C8B8A8" strokeWidth="2"/>
-              <path d="M0 300 Q200 260 500 340 T1200 310" fill="none" stroke="#C8B8A8" strokeWidth="1.5"/>
-              <path d="M100 0 Q180 200 160 500" fill="none" stroke="#D0C0B0" strokeWidth="1"/>
-              <path d="M700 0 Q780 150 750 500" fill="none" stroke="#C8B8A8" strokeWidth="1.5"/>
-              <path d="M0 420 Q400 380 800 460 T1200 420" fill="none" stroke="#C0B0A0" strokeWidth="1"/>
+        <div ref={areaRef} style={{ position: "relative", width: "100%", height: "clamp(240px, 38vw, 500px)", overflow: "hidden", userSelect: "none" }}>
+
+          {/* Clean marble counter — the "after" */}
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(170deg, #F5F1EA 0%, #EAE3D8 60%, #E2D9CC 100%)" }}>
+            <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.30 }} viewBox="0 0 1400 500" preserveAspectRatio="xMidYMid slice">
+              <path d="M0 80  Q350 55  700 130 T1400 100" fill="none" stroke="#C0AE96" strokeWidth="2.5"/>
+              <path d="M0 200 Q280 170 560 240 T1120 210 T1400 190" fill="none" stroke="#B8A48A" strokeWidth="1.5"/>
+              <path d="M0 350 Q420 310 840 390 T1400 350" fill="none" stroke="#C0AE96" strokeWidth="2"/>
+              <path d="M0 450 Q200 430 500 460 T1000 440 T1400 455" fill="none" stroke="#B0A090" strokeWidth="1"/>
+              <path d="M180 0  Q220 250  200 500" fill="none" stroke="#C8B8A0" strokeWidth="1.5"/>
+              <path d="M600 0  Q650 180  630 500" fill="none" stroke="#BCA890" strokeWidth="2"/>
+              <path d="M1050 0 Q1080 220 1060 500" fill="none" stroke="#C0B0A0" strokeWidth="1.5"/>
+              <path d="M380 0  Q360 150  400 500" fill="none" stroke="#B8A890" strokeWidth="1"/>
+              <path d="M850 0  Q880 300  860 500" fill="none" stroke="#C4B4A0" strokeWidth="1"/>
             </svg>
+            {/* Counter edge / depth */}
+            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 20, background: "linear-gradient(to bottom, transparent, rgba(160,140,120,0.25))" }} />
+            <div style={{ position: "absolute", bottom: 20, left: 0, right: 0, height: 4, background: "rgba(140,120,100,0.20)" }} />
+            {/* Clean label */}
+            <div style={{ position: "absolute", bottom: 28, right: 36, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "#8C7A68", opacity: 0.5 }}>After Shynly ✦</div>
           </div>
 
-          {/* Dirty canvas */}
+          {/* Dirty canvas overlay */}
           <canvas ref={canvasRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
 
-          {/* Sponge */}
+          {/* 3D Sponge */}
           <div style={{
             position: "absolute",
-            left: spongePos.x, top: spongePos.y,
-            transform: "translate(-50%, -50%) rotate(-12deg)",
-            width: 80,
+            left: sponge.x, top: sponge.y,
+            transform: `translate(-50%, -50%) rotate(${sponge.dir > 0 ? -10 : 170}deg) scaleY(0.92)`,
+            width: "clamp(80px, 9vw, 130px)",
             pointerEvents: "none",
-            filter: "drop-shadow(0 6px 14px rgba(0,0,0,0.38))",
+            filter: "drop-shadow(0 8px 18px rgba(0,0,0,0.42)) drop-shadow(0 2px 4px rgba(0,0,0,0.22))",
             zIndex: 10,
-            opacity: spongePos.x < 0 ? 0 : 1,
+            opacity: sponge.x < -100 ? 0 : 1,
             transition: "opacity 0.3s",
           }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sponge.jpg" alt="" style={{ width: "100%", borderRadius: 8 }} draggable={false} />
-          </div>
-
-          <div style={{ position: "absolute", bottom: 20, right: 28, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--muted)", opacity: 0.45 }}>
-            After Shynly ✦
+            <Sponge3D />
           </div>
         </div>
       </section>
 
-      {/* ═══ SERVICES ══════════════════════════════════════ */}
+      {/* SERVICES */}
       <section id="services" style={{ padding: "96px 72px", maxWidth: 1100, margin: "0 auto" }}>
         <div style={{ marginBottom: 56 }}>
           <div style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 14 }}>What we offer</div>
-          <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(34px, 4vw, 52px)", fontWeight: 400, letterSpacing: "-0.5px", lineHeight: 1.1 }}>
-            Three services.<br /><em>One standard of excellence.</em>
-          </h2>
+          <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(34px, 4vw, 52px)", fontWeight: 400, letterSpacing: "-0.5px", lineHeight: 1.1 }}>Three services.<br /><em>One standard of excellence.</em></h2>
         </div>
         {SERVICES.map((s, i) => (
           <div key={s.name}>
@@ -366,13 +399,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ AREAS ═════════════════════════════════════════ */}
+      {/* AREAS */}
       <section id="areas" style={{ background: "var(--bg2)", padding: "80px 72px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <div style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 14 }}>Coverage</div>
-          <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(30px, 3.5vw, 46px)", fontWeight: 400, letterSpacing: "-0.5px", marginBottom: 36 }}>
-            <em>Serving</em> Dallas.
-          </h2>
+          <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(30px, 3.5vw, 46px)", fontWeight: 400, letterSpacing: "-0.5px", marginBottom: 36 }}><em>Serving</em> Dallas.</h2>
           <div style={{ display: "flex", flexWrap: "wrap" as const, gap: 10 }}>
             {AREAS.map(a => (
               <span key={a} style={{ fontSize: 13, padding: "8px 18px", borderRadius: 100, border: "1px solid rgba(30,26,23,0.14)", color: "var(--muted)" }}>{a}</span>
@@ -382,19 +413,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ CTA ═══════════════════════════════════════════ */}
+      {/* CTA */}
       <section style={{ padding: "120px 48px", textAlign: "center" as const, background: "var(--bg)" }}>
         <div style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 20 }}>Get started</div>
-        <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(40px, 5.5vw, 72px)", fontWeight: 400, letterSpacing: "-0.5px", lineHeight: 1.08, marginBottom: 20 }}>
-          Book your first clean<br /><em style={{ color: "var(--coral)" }}>in under 2 minutes.</em>
-        </h2>
-        <p style={{ fontSize: 16, color: "var(--muted)", lineHeight: 1.7, maxWidth: 420, margin: "0 auto 44px" }}>
-          No contracts. No surprises. Transparent flat-rate pricing.
-        </p>
+        <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(40px, 5.5vw, 72px)", fontWeight: 400, letterSpacing: "-0.5px", lineHeight: 1.08, marginBottom: 20 }}>Book your first clean<br /><em style={{ color: "var(--coral)" }}>in under 2 minutes.</em></h2>
+        <p style={{ fontSize: 16, color: "var(--muted)", lineHeight: 1.7, maxWidth: 420, margin: "0 auto 44px" }}>No contracts. No surprises. Transparent flat-rate pricing.</p>
         <Link href="/book" className="btn-primary" style={{ fontSize: 16, padding: "18px 44px" }}>Get a quote →</Link>
       </section>
 
-      {/* ═══ FOR CLEANERS ══════════════════════════════════ */}
+      {/* FOR CLEANERS */}
       <section style={{ margin: "0 48px 80px", borderRadius: 20, background: "var(--bg2)", border: "1px solid rgba(30,26,23,0.08)", padding: "52px 60px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 28 }}>
         <div>
           <div style={{ fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 12 }}>For cleaners</div>
@@ -404,7 +431,7 @@ export default function Home() {
         <a href="/apply" style={{ display: "inline-block", border: "1px solid rgba(30,26,23,0.2)", borderRadius: 100, padding: "13px 28px", fontSize: 14, color: "var(--text)", textDecoration: "none" }}>Apply to join →</a>
       </section>
 
-      {/* ═══ FOOTER ════════════════════════════════════════ */}
+      {/* FOOTER */}
       <footer style={{ padding: "28px 48px", borderTop: "1px solid rgba(30,26,23,0.08)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap" as const, gap: 16, background: "var(--bg)" }}>
         <Image src="/logo-nav.svg" alt="Shynly" width={88} height={30} style={{ objectFit: "contain", opacity: 0.5 }} />
         <span style={{ fontSize: 13, color: "var(--muted)" }}>© 2026 Shynly · Dallas, TX</span>
