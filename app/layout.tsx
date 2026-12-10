@@ -1,5 +1,20 @@
 import type { Metadata } from "next";
+import { Cormorant_Garant, DM_Sans } from "next/font/google";
 import "./globals.css";
+
+const cormorant = Cormorant_Garant({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-sans-body",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Shynly — Professional Home Cleaning in Dallas",
@@ -18,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -10,7 +10,8 @@
   --gold: #C4886A;
   --white: #F2D9CC;
   --grey: rgba(242,217,204,0.4);
-  --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --sans: var(--font-sans-body, 'DM Sans'), system-ui, sans-serif;
+  --serif: var(--font-serif, 'Cormorant Garant'), Georgia, serif;
   --mono: 'SF Mono', 'Fira Code', ui-monospace, monospace;
 }
 
@@ -20,7 +21,9 @@ body {
   background: var(--bg);
   color: var(--white);
   font-family: var(--sans);
+  font-weight: 300;
   -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.01em;
 }
 
 body::before {

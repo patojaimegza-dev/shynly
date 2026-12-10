@@ -56,40 +56,39 @@ export default function Home() {
   return (
     <>
       <style>{`
-        @keyframes squeeze {
-          0%,100% { transform: translateX(-68px) rotate(-7deg) scaleY(1); }
-          22%     { transform: translateX(-10px) rotate(-0.5deg) scaleY(0.87); }
-          25%     { transform: translateX(0px) rotate(0deg) scaleY(0.84); }
-          28%     { transform: translateX(12px) rotate(1deg) scaleY(0.87); }
-          50%     { transform: translateX(68px) rotate(7deg) scaleY(1); }
-          72%     { transform: translateX(12px) rotate(0.5deg) scaleY(0.87); }
-          75%     { transform: translateX(0px) rotate(0deg) scaleY(0.84); }
-          78%     { transform: translateX(-10px) rotate(-1deg) scaleY(0.87); }
-        }
-        @keyframes water-fall {
-          0%   { opacity: 0; transform: translateY(-3px) scaleY(0.4); }
-          8%   { opacity: 1; transform: translateY(0) scaleY(1); }
-          65%  { opacity: 0.9; }
-          100% { opacity: 0; transform: translateY(72px) scaleY(2.2); }
+        @keyframes scrub {
+          0%   { transform: translateX(-72px) rotate(-4deg); }
+          20%  { transform: translateX(-8px)  rotate(-1deg); }
+          25%  { transform: translateX(0px)   rotate(0deg) scaleY(0.93); }
+          30%  { transform: translateX(8px)   rotate(1deg); }
+          50%  { transform: translateX(72px)  rotate(4deg); }
+          70%  { transform: translateX(8px)   rotate(1deg); }
+          75%  { transform: translateX(0px)   rotate(0deg) scaleY(0.93); }
+          80%  { transform: translateX(-8px)  rotate(-1deg); }
+          100% { transform: translateX(-72px) rotate(-4deg); }
         }
         @keyframes shimmer {
-          from { transform: translateX(-180px); opacity: 0; }
-          22%  { opacity: 0.65; }
-          78%  { opacity: 0.65; }
-          to   { transform: translateX(180px); opacity: 0; }
+          from { transform: translateX(-220px); opacity: 0; }
+          20%  { opacity: 0.8; }
+          80%  { opacity: 0.8; }
+          to   { transform: translateX(220px); opacity: 0; }
         }
-        @keyframes foam {
-          0%, 100% { opacity: 0.18; transform: scaleX(0.7); }
-          50%       { opacity: 0.45; transform: scaleX(1.05); }
+        @keyframes foam-spread {
+          0%,100% { transform: scaleX(0.6) scaleY(0.8); opacity: 0.15; }
+          40%     { transform: scaleX(1.1) scaleY(1.2); opacity: 0.35; }
         }
         @keyframes glow-pulse {
-          0%, 100% { opacity: 0.35; }
-          50%       { opacity: 0.7; }
+          0%, 100% { opacity: 0.3; }
+          50%       { opacity: 0.6; }
         }
-        .sponge-anim   { animation: squeeze 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; transform-origin: center bottom; }
-        .shimmer-anim  { animation: shimmer 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .foam-anim     { animation: foam 2.6s ease-in-out infinite; }
-        .glow-anim     { animation: glow-pulse 2.6s ease-in-out infinite; }
+        @keyframes bubble-rise {
+          0%   { transform: translateY(0) scale(1); opacity: 0.7; }
+          100% { transform: translateY(-60px) scale(0.4); opacity: 0; }
+        }
+        .sponge-anim  { animation: scrub 2.4s cubic-bezier(0.45,0.05,0.55,0.95) infinite; transform-origin: center bottom; }
+        .shimmer-anim { animation: shimmer 2.4s cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+        .foam-anim    { animation: foam-spread 2.4s ease-in-out infinite; }
+        .glow-anim    { animation: glow-pulse 2.4s ease-in-out infinite; }
       `}</style>
 
       {/* ═══ BLACK INTRO ════════════════════════════════════ */}
@@ -178,22 +177,25 @@ export default function Home() {
             transition: "opacity 0.9s ease 0.1s, transform 0.9s ease 0.1s",
           }}>
             <div style={{
-              fontSize: "clamp(42px, 4.2vw, 68px)",
-              fontWeight: 900,
-              lineHeight: 0.9,
-              letterSpacing: "-2.5px",
+              fontSize: "clamp(48px, 4.6vw, 76px)",
+              fontWeight: 300,
+              lineHeight: 0.92,
+              letterSpacing: "-1px",
               color: "var(--white)",
-              marginBottom: 8,
+              marginBottom: 6,
+              fontFamily: "var(--serif)",
+              fontStyle: "italic",
             }}>
               We are
             </div>
             <div style={{
-              fontSize: "clamp(42px, 4.2vw, 68px)",
-              fontWeight: 900,
-              lineHeight: 0.9,
-              letterSpacing: "-2.5px",
+              fontSize: "clamp(48px, 4.6vw, 76px)",
+              fontWeight: 600,
+              lineHeight: 0.92,
+              letterSpacing: "-1px",
               color: "var(--mint)",
               marginBottom: 32,
+              fontFamily: "var(--serif)",
             }}>
               movement.
             </div>
@@ -228,162 +230,85 @@ export default function Home() {
               pointerEvents: "none",
             }} />
 
-            {/* Scene */}
-            <div style={{ position: "relative", width: 320, height: 380, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", paddingBottom: 44 }}>
+            {/* Scene — marble table + real sponge photo */}
+            <div style={{ position: "relative", width: 320, height: 380, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", paddingBottom: 20 }}>
 
-              {/* Floating bubbles */}
-              {[
-                { l: "44%", s: 12, dur: "2.6s", del: "0s" },
-                { l: "58%", s: 7,  dur: "2.1s", del: "0.55s" },
-                { l: "34%", s: 9,  dur: "2.8s", del: "1.1s" },
-                { l: "63%", s: 5,  dur: "2.0s", del: "1.65s" },
-                { l: "50%", s: 14, dur: "2.4s", del: "2.2s" },
-                { l: "40%", s: 6,  dur: "2.3s", del: "0.8s" },
-              ].map((b, i) => (
-                <div key={i} style={{
-                  position: "absolute",
-                  left: b.l,
-                  bottom: 125,
-                  width: b.s,
-                  height: b.s,
-                  borderRadius: "50%",
-                  border: "1.5px solid rgba(196,136,106,0.5)",
-                  background: "rgba(196,136,106,0.05)",
-                  backdropFilter: "blur(2px)",
-                  animation: `bubble ${b.dur} ease-out infinite ${b.del}`,
-                }} />
-              ))}
-
-              {/* Realistic sponge — SVG */}
-              <div className="sponge-anim" style={{
-                position: "absolute",
-                bottom: 106,
-                left: "50%",
-                marginLeft: -75,
-              }}>
-                {/* Water drops falling from sponge bottom */}
-                {[
-                  { left: 20, delay: "0s",    dur: "1.7s" },
-                  { left: 48, delay: "0.45s", dur: "1.9s" },
-                  { left: 78, delay: "0.9s",  dur: "1.6s" },
-                  { left: 108,delay: "1.35s", dur: "1.8s" },
-                  { left: 36, delay: "0.65s", dur: "2.0s" },
-                  { left: 94, delay: "1.1s",  dur: "1.75s" },
-                ].map((d, i) => (
-                  <div key={i} style={{
-                    position: "absolute",
-                    left: d.left,
-                    top: 82,
-                    width: 5,
-                    height: 10,
-                    borderRadius: "50% 50% 50% 50% / 35% 35% 65% 65%",
-                    background: "linear-gradient(180deg, rgba(140,220,245,0.95) 0%, rgba(70,180,215,0.4) 100%)",
-                    animation: `water-fall ${d.dur} ease-in infinite ${d.delay}`,
-                    pointerEvents: "none",
-                  }} />
-                ))}
-                {/* SVG Sponge */}
-                <svg width="150" height="88" viewBox="0 0 150 88" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <filter id="sp-shadow" x="-10%" y="-10%" width="130%" height="145%">
-                      <feDropShadow dx="1" dy="6" stdDeviation="6" floodColor="rgba(0,0,0,0.55)" />
-                    </filter>
-                    <linearGradient id="sp-top" x1="10%" y1="0%" x2="90%" y2="100%">
-                      <stop offset="0%" stopColor="#FFE87A" />
-                      <stop offset="38%" stopColor="#F5B027" />
-                      <stop offset="100%" stopColor="#C07810" />
-                    </linearGradient>
-                    <radialGradient id="sp-shine" cx="28%" cy="18%" r="52%">
-                      <stop offset="0%" stopColor="rgba(255,255,255,0.62)" />
-                      <stop offset="75%" stopColor="rgba(255,255,255,0)" />
-                    </radialGradient>
-                    <linearGradient id="sp-scrub" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#4A9A5C" />
-                      <stop offset="100%" stopColor="#1B4028" />
-                    </linearGradient>
-                    <linearGradient id="sp-wet" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="rgba(140,220,245,0.3)" />
-                      <stop offset="100%" stopColor="rgba(140,220,245,0)" />
-                    </linearGradient>
-                  </defs>
-                  {/* Contact shadow */}
-                  <ellipse cx="75" cy="86" rx="60" ry="6" fill="rgba(0,0,0,0.3)" />
-                  <g filter="url(#sp-shadow)">
-                    {/* Main sponge body */}
-                    <rect x="8" y="6" width="134" height="54" rx="12" fill="url(#sp-top)" />
-                    {/* Organic pores — row 1 */}
-                    <circle cx="24" cy="17" r="5.5" fill="none" stroke="rgba(110,52,0,0.48)" strokeWidth="2" />
-                    <circle cx="44" cy="13" r="4"   fill="none" stroke="rgba(110,52,0,0.42)" strokeWidth="1.5" />
-                    <circle cx="60" cy="22" r="5"   fill="none" stroke="rgba(110,52,0,0.46)" strokeWidth="2" />
-                    <circle cx="78" cy="14" r="3.5" fill="none" stroke="rgba(110,52,0,0.40)" strokeWidth="1.5" />
-                    <circle cx="94" cy="20" r="5.5" fill="none" stroke="rgba(110,52,0,0.46)" strokeWidth="2" />
-                    <circle cx="112" cy="13" r="4"  fill="none" stroke="rgba(110,52,0,0.42)" strokeWidth="1.5" />
-                    <circle cx="128" cy="20" r="4.5" fill="none" stroke="rgba(110,52,0,0.44)" strokeWidth="1.5" />
-                    {/* Organic pores — row 2 */}
-                    <circle cx="16" cy="34" r="4"  fill="none" stroke="rgba(110,52,0,0.40)" strokeWidth="1.5" />
-                    <circle cx="36" cy="38" r="6"  fill="none" stroke="rgba(110,52,0,0.46)" strokeWidth="2" />
-                    <circle cx="56" cy="42" r="4"  fill="none" stroke="rgba(110,52,0,0.42)" strokeWidth="1.5" />
-                    <circle cx="72" cy="34" r="5.5" fill="none" stroke="rgba(110,52,0,0.46)" strokeWidth="2" />
-                    <circle cx="90" cy="40" r="4.5" fill="none" stroke="rgba(110,52,0,0.44)" strokeWidth="1.5" />
-                    <circle cx="108" cy="34" r="5" fill="none" stroke="rgba(110,52,0,0.46)" strokeWidth="2" />
-                    <circle cx="126" cy="38" r="4" fill="none" stroke="rgba(110,52,0,0.42)" strokeWidth="1.5" />
-                    {/* Organic pores — row 3 */}
-                    <circle cx="28" cy="50" r="5"   fill="none" stroke="rgba(110,52,0,0.44)" strokeWidth="2" />
-                    <circle cx="50" cy="52" r="4"   fill="none" stroke="rgba(110,52,0,0.42)" strokeWidth="1.5" />
-                    <circle cx="68" cy="50" r="5.5" fill="none" stroke="rgba(110,52,0,0.46)" strokeWidth="2" />
-                    <circle cx="88" cy="54" r="4"   fill="none" stroke="rgba(110,52,0,0.42)" strokeWidth="1.5" />
-                    <circle cx="106" cy="50" r="5"  fill="none" stroke="rgba(110,52,0,0.44)" strokeWidth="2" />
-                    <circle cx="124" cy="52" r="4.5" fill="none" stroke="rgba(110,52,0,0.44)" strokeWidth="1.5" />
-                    {/* Wet shine overlay */}
-                    <rect x="8" y="6" width="134" height="54" rx="12" fill="url(#sp-shine)" />
-                    {/* Wet water sheen */}
-                    <rect x="8" y="6" width="134" height="54" rx="12" fill="url(#sp-wet)" opacity="0.6" />
-                    {/* Scrub pad */}
-                    <rect x="8" y="56" width="134" height="24" rx="5" fill="url(#sp-scrub)" />
-                    {/* Scrub fibers */}
-                    {[18,28,38,48,58,68,78,88,98,108,118,128].map(x => (
-                      <line key={x} x1={x} y1="60" x2={x} y2="78" stroke="rgba(0,0,0,0.28)" strokeWidth="1.5" />
-                    ))}
-                    {/* Foam highlight at scrub base */}
-                    <rect x="8" y="77" width="134" height="3" rx="1.5" fill="rgba(210,255,225,0.22)" />
-                  </g>
-                </svg>
-              </div>
-
-              {/* Counter surface */}
-              <div style={{ position: "absolute", bottom: 100, left: 16, right: 16, overflow: "hidden", borderRadius: 4 }}>
-                {/* Shimmer sweep */}
-                <div className="shimmer-anim" style={{
-                  position: "absolute",
-                  top: -3, bottom: -3,
-                  width: 90,
-                  background: "linear-gradient(90deg, transparent, rgba(196,136,106,0.65), transparent)",
-                  borderRadius: 4,
-                }} />
-                {/* Surface */}
-                <div style={{
-                  height: 6,
-                  background: "linear-gradient(90deg, rgba(196,136,106,0.08) 0%, rgba(196,136,106,0.55) 50%, rgba(196,136,106,0.08) 100%)",
-                  borderRadius: 4,
-                  boxShadow: "0 0 18px rgba(196,136,106,0.35)",
-                }} />
-                {/* Foam */}
-                <div className="foam-anim" style={{
-                  marginTop: 5,
-                  height: 12,
-                  background: "linear-gradient(180deg, rgba(255,255,255,0.09) 0%, transparent 100%)",
-                  borderRadius: "0 0 10px 10px",
-                }} />
-              </div>
-
-              {/* Surface shadow */}
+              {/* Marble table surface */}
               <div style={{
                 position: "absolute",
-                bottom: 56, left: 0, right: 0,
-                height: 44,
-                background: "linear-gradient(180deg, rgba(196,136,106,0.05), transparent)",
-                borderRadius: "0 0 20px 20px",
-              }} />
+                bottom: 0, left: -20, right: -20,
+                height: 160,
+                borderRadius: "16px 16px 0 0",
+                overflow: "hidden",
+              }}>
+                {/* Marble base */}
+                <div style={{
+                  position: "absolute", inset: 0,
+                  background: "linear-gradient(170deg, #F8F5F2 0%, #EDE8E3 30%, #F5F1EC 55%, #E8E2DB 80%, #F2EDE8 100%)",
+                }} />
+                {/* Marble veins */}
+                <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} viewBox="0 0 360 160" preserveAspectRatio="none">
+                  <path d="M20 10 Q80 40 120 25 Q180 5 220 35 Q270 60 320 20" fill="none" stroke="rgba(180,165,150,0.35)" strokeWidth="1.5" />
+                  <path d="M0 70 Q60 50 100 80 Q160 110 200 70 Q250 40 310 75 Q340 90 360 65" fill="none" stroke="rgba(180,165,150,0.25)" strokeWidth="1" />
+                  <path d="M40 130 Q100 100 150 125 Q210 145 260 115 Q300 95 360 130" fill="none" stroke="rgba(180,165,150,0.2)" strokeWidth="0.8" />
+                  <path d="M0 40 Q50 60 90 45 Q130 30 160 55" fill="none" stroke="rgba(160,145,130,0.18)" strokeWidth="1" />
+                  <path d="M200 90 Q240 70 280 95 Q310 112 360 85" fill="none" stroke="rgba(160,145,130,0.15)" strokeWidth="0.8" />
+                </svg>
+                {/* Table edge highlight */}
+                <div style={{
+                  position: "absolute", top: 0, left: 0, right: 0,
+                  height: 3,
+                  background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.8) 30%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.8) 70%, transparent)",
+                  borderRadius: "16px 16px 0 0",
+                }} />
+                {/* Wet trail left by sponge */}
+                <div className="shimmer-anim" style={{
+                  position: "absolute",
+                  top: 20, bottom: 20,
+                  width: 140,
+                  background: "linear-gradient(90deg, transparent, rgba(200,230,240,0.45), transparent)",
+                  borderRadius: 4,
+                }} />
+                {/* Foam bubbles on surface */}
+                {[
+                  { l: "28%", t: "35%", s: 7, del: "0s", dur: "1.8s" },
+                  { l: "42%", t: "55%", s: 5, del: "0.6s", dur: "2.1s" },
+                  { l: "58%", t: "30%", s: 9, del: "1.2s", dur: "1.6s" },
+                  { l: "70%", t: "50%", s: 4, del: "0.3s", dur: "2.3s" },
+                  { l: "35%", t: "70%", s: 6, del: "0.9s", dur: "1.9s" },
+                ].map((b, i) => (
+                  <div key={i} style={{
+                    position: "absolute",
+                    left: b.l, top: b.t,
+                    width: b.s, height: b.s,
+                    borderRadius: "50%",
+                    border: "1px solid rgba(180,220,235,0.7)",
+                    background: "rgba(255,255,255,0.4)",
+                    animation: `bubble-rise ${b.dur} ease-out infinite ${b.del}`,
+                  }} />
+                ))}
+              </div>
+
+              {/* Sponge photo */}
+              <div className="sponge-anim" style={{
+                position: "absolute",
+                bottom: 90,
+                left: "50%",
+                marginLeft: -88,
+                filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.5)) drop-shadow(0 4px 8px rgba(0,0,0,0.3))",
+              }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/sponge.jpg"
+                  alt=""
+                  width={176}
+                  style={{
+                    width: 176,
+                    display: "block",
+                    borderRadius: 6,
+                  }}
+                />
+              </div>
             </div>
 
             {/* Brand label — like Jesko Jets */}
@@ -405,22 +330,25 @@ export default function Home() {
             transition: "opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s",
           }}>
             <div style={{
-              fontSize: "clamp(42px, 4.2vw, 68px)",
-              fontWeight: 900,
-              lineHeight: 0.9,
-              letterSpacing: "-2.5px",
+              fontSize: "clamp(48px, 4.6vw, 76px)",
+              fontWeight: 300,
+              lineHeight: 0.92,
+              letterSpacing: "-1px",
               color: "var(--white)",
-              marginBottom: 8,
+              marginBottom: 6,
+              fontFamily: "var(--serif)",
+              fontStyle: "italic",
             }}>
               We are
             </div>
             <div style={{
-              fontSize: "clamp(42px, 4.2vw, 68px)",
-              fontWeight: 900,
-              lineHeight: 0.9,
-              letterSpacing: "-2.5px",
+              fontSize: "clamp(48px, 4.6vw, 76px)",
+              fontWeight: 600,
+              lineHeight: 0.92,
+              letterSpacing: "-1px",
               color: "var(--mint)",
               marginBottom: 32,
+              fontFamily: "var(--serif)",
             }}>
               distinction.
             </div>
@@ -460,15 +388,15 @@ export default function Home() {
         <section id="services" style={{ padding: "120px 48px", maxWidth: 1200, margin: "0 auto" }}>
           <div style={{ marginBottom: 72 }}>
             <div className="tag" style={{ marginBottom: 20 }}>What we offer</div>
-            <h2 style={{ fontSize: "clamp(36px, 5vw, 60px)", fontWeight: 800, letterSpacing: "-1.5px", lineHeight: 1.1 }}>
-              Three services.<br />One standard of excellence.
+            <h2 style={{ fontSize: "clamp(38px, 5vw, 64px)", fontWeight: 400, letterSpacing: "-0.5px", lineHeight: 1.1, fontFamily: "var(--serif)" }}>
+              Three services.<br /><em>One standard of excellence.</em>
             </h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
             {SERVICES.map(s => (
               <div key={s.title} className="svc-card">
                 <div className="tag" style={{ marginBottom: 24 }}>{s.tag}</div>
-                <h3 style={{ fontSize: 24, fontWeight: 700, letterSpacing: "-0.5px", marginBottom: 14 }}>{s.title}</h3>
+                <h3 style={{ fontSize: 26, fontWeight: 400, letterSpacing: "-0.2px", marginBottom: 14, fontFamily: "var(--serif)" }}>{s.title}</h3>
                 <p style={{ fontSize: 15, lineHeight: 1.75, color: "rgba(242,217,204,0.5)", marginBottom: 24 }}>{s.desc}</p>
                 <div style={{ fontSize: 11, color: "rgba(242,217,204,0.3)", letterSpacing: "0.04em", marginBottom: 32, lineHeight: 1.9 }}>{s.detail}</div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
@@ -487,8 +415,8 @@ export default function Home() {
         <section id="pricing" style={{ padding: "120px 48px", maxWidth: 1200, margin: "0 auto" }}>
           <div style={{ marginBottom: 72 }}>
             <div className="tag" style={{ marginBottom: 20 }}>Transparent pricing</div>
-            <h2 style={{ fontSize: "clamp(36px, 5vw, 60px)", fontWeight: 800, letterSpacing: "-1.5px", lineHeight: 1.1 }}>
-              No surprises.<br />Ever.
+            <h2 style={{ fontSize: "clamp(38px, 5vw, 64px)", fontWeight: 400, letterSpacing: "-0.5px", lineHeight: 1.1, fontFamily: "var(--serif)" }}>
+              No surprises.<br /><em>Ever.</em>
             </h2>
           </div>
           <div style={{ borderRadius: 20, border: "1px solid rgba(242,217,204,0.08)", overflow: "hidden" }}>
@@ -516,7 +444,7 @@ export default function Home() {
         {/* ═══ AREAS ═══════════════════════════════════════ */}
         <section style={{ padding: "120px 48px", maxWidth: 1200, margin: "0 auto" }}>
           <div className="tag" style={{ marginBottom: 20 }}>Coverage</div>
-          <h2 style={{ fontSize: "clamp(36px, 5vw, 60px)", fontWeight: 800, letterSpacing: "-1.5px", marginBottom: 56, lineHeight: 1.1 }}>Serving Dallas.</h2>
+          <h2 style={{ fontSize: "clamp(38px, 5vw, 64px)", fontWeight: 400, letterSpacing: "-0.5px", marginBottom: 56, lineHeight: 1.1, fontFamily: "var(--serif)" }}><em>Serving</em> Dallas.</h2>
           <div style={{ display: "flex", flexWrap: "wrap" as const, gap: 10 }}>
             {AREAS.map(a => <span key={a} className="area-pill">{a}</span>)}
             <span className="area-pill" style={{ borderStyle: "dashed", opacity: 0.4 }}>+ Expanding</span>
@@ -528,8 +456,8 @@ export default function Home() {
         {/* ═══ CTA ═════════════════════════════════════════ */}
         <section style={{ padding: "140px 48px", textAlign: "center" as const, maxWidth: 800, margin: "0 auto" }}>
           <div className="tag" style={{ marginBottom: 24 }}>Get started</div>
-          <h2 style={{ fontSize: "clamp(44px, 6vw, 76px)", fontWeight: 800, letterSpacing: "-2px", lineHeight: 1.08, marginBottom: 24 }}>
-            A cleaner home,<br /><span style={{ color: "var(--mint)" }}>this week.</span>
+          <h2 style={{ fontSize: "clamp(44px, 6vw, 80px)", fontWeight: 400, letterSpacing: "-0.5px", lineHeight: 1.08, marginBottom: 24, fontFamily: "var(--serif)" }}>
+            A cleaner home,<br /><em style={{ color: "var(--mint)" }}>this week.</em>
           </h2>
           <p style={{ fontSize: 17, color: "rgba(242,217,204,0.45)", lineHeight: 1.7, marginBottom: 48, maxWidth: 480, margin: "0 auto 48px" }}>
             Book online in under 2 minutes. Choose your date, your service, and your team.
@@ -552,7 +480,7 @@ export default function Home() {
         }}>
           <div>
             <div className="tag" style={{ marginBottom: 16 }}>For cleaners</div>
-            <h3 style={{ fontSize: 32, fontWeight: 700, letterSpacing: "-0.5px", marginBottom: 10 }}>Work on your terms.</h3>
+            <h3 style={{ fontSize: 34, fontWeight: 400, letterSpacing: "-0.3px", marginBottom: 10, fontFamily: "var(--serif)" }}>Work on your terms.</h3>
             <p style={{ fontSize: 15, color: "rgba(242,217,204,0.45)", lineHeight: 1.7, maxWidth: 480 }}>
               Keep 70% per job. 100% of tips. Flexible schedule — you pick which jobs to accept.
             </p>
