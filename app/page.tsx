@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import BookingModal from "@/components/BookingModal";
 
 const SERVICES = [
   {
@@ -43,7 +42,6 @@ const AREAS = [
 
 export default function Home() {
   const [visible, setVisible] = useState(false);
-  const [modal, setModal]     = useState(false);
 
   useEffect(() => {
     const t = setTimeout(() => setVisible(true), 100);
@@ -61,8 +59,8 @@ export default function Home() {
         opacity: visible ? 1 : 0,
         transition: "opacity 1s ease 0.3s",
       }}>
-        <Image src="/logo-oscuro.png" alt="Shynly" width={110} height={34}
-          style={{ objectFit: "contain", opacity: 0.95 }} />
+        <Image src="/logo-nav.svg" alt="Shynly" width={130} height={44}
+          style={{ objectFit: "contain" }} />
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <a href="#services" style={{ fontSize: 14, color: "rgba(245,245,240,0.5)", textDecoration: "none", transition: "color 0.2s" }}
             onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#F5F5F0"}
@@ -70,10 +68,10 @@ export default function Home() {
           <a href="#pricing" style={{ fontSize: 14, color: "rgba(245,245,240,0.5)", textDecoration: "none", transition: "color 0.2s" }}
             onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "#F5F5F0"}
             onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "rgba(245,245,240,0.5)"}>Pricing</a>
-          <button className="btn-primary" onClick={() => setModal(true)}
-            style={{ padding: "11px 24px", fontSize: 14 }}>
+          <a href="/book" className="btn-primary"
+            style={{ padding: "11px 24px", fontSize: 14, textDecoration: "none" }}>
             Book a clean
-          </button>
+          </a>
         </div>
       </nav>
 
@@ -143,9 +141,9 @@ export default function Home() {
           </p>
 
           <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" as const }}>
-            <button className="btn-primary" onClick={() => setModal(true)}>
+            <a href="/book" className="btn-primary" style={{ textDecoration: "none" }}>
               Book a clean <span>→</span>
-            </button>
+            </a>
             <a href="#services" className="btn-ghost">See services</a>
           </div>
 
@@ -343,10 +341,10 @@ export default function Home() {
         <p style={{ fontSize: 17, color: "rgba(245,245,240,0.45)", lineHeight: 1.7, marginBottom: 48, maxWidth: 480, margin: "0 auto 48px" }}>
           Book online in under 2 minutes. Choose your date, your service, and your team.
         </p>
-        <button className="btn-primary" onClick={() => setModal(true)}
-          style={{ fontSize: 16, padding: "18px 44px" }}>
+        <a href="/book" className="btn-primary"
+          style={{ fontSize: 16, padding: "18px 44px", textDecoration: "none" }}>
           Book a clean →
-        </button>
+        </a>
       </section>
 
       <div className="divider" />
@@ -386,12 +384,11 @@ export default function Home() {
         flexWrap: "wrap" as const,
         gap: 16,
       }}>
-        <Image src="/logo-oscuro.png" alt="Shynly" width={80} height={26}
-          style={{ objectFit: "contain", opacity: 0.3 }} />
+        <Image src="/logo-nav.svg" alt="Shynly" width={90} height={30}
+          style={{ objectFit: "contain", opacity: 0.5 }} />
         <span style={{ fontSize: 13, color: "rgba(245,245,240,0.2)" }}>© 2026 Shynly · Dallas, TX</span>
       </footer>
 
-      <BookingModal open={modal} onClose={() => setModal(false)} />
     </>
   );
 }
