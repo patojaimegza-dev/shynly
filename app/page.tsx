@@ -33,14 +33,17 @@ const AREAS = [
   "Preston Hollow","Park Cities","North Dallas","Addison",
 ];
 
+// Marble counter — close-up top-down stone surface
+const COUNTER_PHOTO = "https://images.unsplash.com/photo-1584697964358-3e14e4cd7a7e?w=1600&q=85&auto=format&fit=crop";
+
 const SWEEP_ROWS = [
-  { x0: 0.07, x1: 0.93, y: 0.26 },
-  { x0: 0.93, x1: 0.07, y: 0.52 },
-  { x0: 0.07, x1: 0.93, y: 0.76 },
+  { x0: 0.06, x1: 0.94, y: 0.25 },
+  { x0: 0.94, x1: 0.06, y: 0.52 },
+  { x0: 0.06, x1: 0.94, y: 0.78 },
 ];
-const ROW_DUR     = 2800;
-const ROW_PAUSE   = 550;
-const RESTART_P   = 3000;
+const ROW_DUR     = 2600;
+const ROW_PAUSE   = 600;
+const RESTART_P   = 2800;
 
 // ── Realistic 3D sponge SVG ───────────────────────────────────────
 function Sponge3D() {
@@ -90,68 +93,61 @@ function Sponge3D() {
   );
 }
 
-// ── Realistic stains on a marble counter ─────────────────────────
+// ── Realistic stains — heavy enough to see clearly on any surface ─
 function paintStains(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  ctx.save();
   ctx.globalCompositeOperation = "source-over";
-  // Base grime haze
+
+  // Solid grime base — deliberately visible
   const base = ctx.createLinearGradient(0, 0, w, h);
-  base.addColorStop(0,   "rgba(85,58,26,0.52)");
-  base.addColorStop(0.5, "rgba(68,45,18,0.42)");
-  base.addColorStop(1,   "rgba(78,52,22,0.50)");
+  base.addColorStop(0,   "rgba(70,46,18,0.78)");
+  base.addColorStop(0.4, "rgba(58,36,12,0.72)");
+  base.addColorStop(1,   "rgba(66,42,16,0.76)");
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, w, h);
 
-  // Apply blur so stains blend naturally into the photo texture
-  ctx.filter = "blur(2px)";
-
-  // Coffee / tea rings — irregular, like a real mug left behind
+  // Coffee / tea rings
+  ctx.filter = "blur(1.5px)";
   const rings: [number,number,number][] = [
-    [w*0.18, h*0.28, 46], [w*0.73, h*0.34, 40],
-    [w*0.44, h*0.70, 34], [w*0.86, h*0.58, 50],
-    [w*0.29, h*0.80, 28], [w*0.60, h*0.18, 42],
+    [w*0.16, h*0.25, h*0.14], [w*0.70, h*0.32, h*0.13],
+    [w*0.42, h*0.68, h*0.11], [w*0.84, h*0.60, h*0.16],
+    [w*0.28, h*0.78, h*0.10], [w*0.58, h*0.16, h*0.14],
   ];
   rings.forEach(([cx,cy,r]) => {
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
-    ctx.lineWidth = 3.5 + Math.random()*3;
-    ctx.strokeStyle = "rgba(52,27,6,0.68)";
+    ctx.lineWidth = 5 + Math.random()*4;
+    ctx.strokeStyle = "rgba(30,12,2,0.80)";
     ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx+5, cy-5, r*0.68, 0.2, Math.PI*1.5);
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = "rgba(52,27,6,0.35)";
+    ctx.beginPath(); ctx.arc(cx+r*0.08, cy-r*0.08, r*0.65, 0.3, Math.PI*1.6);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(30,12,2,0.45)";
     ctx.stroke();
   });
 
-  // Grease splash spots — soft, semi-transparent
-  for (let i = 0; i < 14; i++) {
-    const x = Math.random()*w;
-    const y = Math.random()*h;
-    const r = 7 + Math.random()*26;
+  // Grease blobs
+  for (let i = 0; i < 16; i++) {
+    const x = Math.random()*w, y = Math.random()*h;
+    const r = h*0.04 + Math.random()*h*0.09;
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0,    "rgba(58,32,8,0.68)");
-    g.addColorStop(0.5,  "rgba(48,26,6,0.42)");
-    g.addColorStop(1,    "rgba(0,0,0,0)");
+    g.addColorStop(0,   "rgba(40,22,4,0.80)");
+    g.addColorStop(0.5, "rgba(34,18,2,0.55)");
+    g.addColorStop(1,   "rgba(0,0,0,0)");
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
   }
 
-  // Water / mineral stain ovals — faint, dried look
-  for (let i = 0; i < 9; i++) {
-    const x = Math.random()*w;
-    const y = Math.random()*h;
-    const rx = 16 + Math.random()*34;
-    const ry = rx * (0.45 + Math.random()*0.4);
+  // Water stain ovals
+  for (let i = 0; i < 8; i++) {
+    const x = Math.random()*w, y = Math.random()*h;
+    const rx = h*0.06 + Math.random()*h*0.10;
+    const ry = rx*(0.4 + Math.random()*0.4);
     ctx.beginPath(); ctx.ellipse(x, y, rx, ry, Math.random()*Math.PI, 0, Math.PI*2);
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = "rgba(135,105,65,0.42)";
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(110,80,40,0.55)";
     ctx.stroke();
   }
-
-  // Reset blur
   ctx.filter = "none";
-
-  // Final light dust haze
-  ctx.fillStyle = "rgba(78,50,18,0.07)";
-  ctx.fillRect(0, 0, w, h);
+  ctx.restore();
 }
 
 export default function Home() {
@@ -160,7 +156,6 @@ export default function Home() {
   const [scrolled,  setScrolled]  = useState(false);
 
   const canvasRef   = useRef<HTMLCanvasElement>(null);
-  const areaRef     = useRef<HTMLDivElement>(null);
   const rafRef      = useRef<number>(0);
   const startRef    = useRef<number>(0);
   const [sponge, setSponge] = useState({ x: -300, y: -300, dir: 1 });
@@ -179,24 +174,33 @@ export default function Home() {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  // Init dirty canvas — size from actual rendered element
+  // Init dirty canvas — measure canvas itself, handle DPR
   const initCanvas = useCallback(() => {
     const canvas = canvasRef.current;
-    const area   = areaRef.current;
-    if (!canvas || !area) return;
-    const { width, height } = area.getBoundingClientRect();
-    canvas.width  = Math.round(width)  || 1200;
-    canvas.height = Math.round(height) || 400;
+    if (!canvas) return;
+    // Measure the canvas's actual CSS display size
+    const rect = canvas.getBoundingClientRect();
+    const dpr  = window.devicePixelRatio || 1;
+    const w = Math.round(rect.width  || canvas.offsetWidth  || 900);
+    const h = Math.round(rect.height || canvas.offsetHeight || 340);
+    canvas.width  = w * dpr;
+    canvas.height = h * dpr;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    paintStains(ctx, canvas.width, canvas.height);
+    ctx.scale(dpr, dpr);
+    paintStains(ctx, w, h);
   }, []);
 
-  // Auto-wipe animation
+  // Auto-wipe animation — all coords in CSS pixels (DPR-independent)
   const runSweep = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas || canvas.width < 10) return;
+    if (!canvas) return;
     initCanvas();
+    // CSS display size (not canvas.width which is DPR-scaled)
+    const cssW = canvas.getBoundingClientRect().width  || canvas.offsetWidth  || 900;
+    const cssH = canvas.getBoundingClientRect().height || canvas.offsetHeight || 340;
+    if (cssW < 10 || cssH < 10) return;
+    const dpr  = window.devicePixelRatio || 1;
     startRef.current = performance.now();
     const nRows = SWEEP_ROWS.length;
 
@@ -217,22 +221,22 @@ export default function Home() {
 
       if (rowIdx >= 0) {
         const sr = SWEEP_ROWS[rowIdx];
-        const e  = rowT < 0.5 ? 2*rowT*rowT : -1+(4-2*rowT)*rowT; // ease in-out
-        const px = (sr.x0 + (sr.x1 - sr.x0)*e) * canvas.width;
-        const py = sr.y * canvas.height;
+        const e  = rowT < 0.5 ? 2*rowT*rowT : -1+(4-2*rowT)*rowT;
+        // CSS pixel positions (the canvas ctx is scaled by DPR internally via initCanvas)
+        const px = (sr.x0 + (sr.x1 - sr.x0)*e) * cssW;
+        const py = sr.y * cssH;
         const dir = sr.x1 > sr.x0 ? 1 : -1;
         setSponge({ x: px, y: py, dir });
 
-        // Erase with 3 overlapping passes for a natural wet-wipe look
+        const r = cssH * 0.26; // wipe radius relative to surface height
         ctx.globalCompositeOperation = "destination-out";
-        [[0, 1], [-28, 0.62], [28, 0.62]].forEach(([dy, alpha]) => {
-          const r = 80;
+        [[0, 1], [-r*0.35, 0.65], [r*0.35, 0.65]].forEach(([dy, alpha]) => {
           const g = ctx.createRadialGradient(px, py+dy, 0, px, py+dy, r);
           g.addColorStop(0,    `rgba(0,0,0,${alpha})`);
-          g.addColorStop(0.55, `rgba(0,0,0,${alpha*0.9})`);
+          g.addColorStop(0.6,  `rgba(0,0,0,${alpha*0.85})`);
           g.addColorStop(1,    "rgba(0,0,0,0)");
           ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(px, py+dy, r, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(px, py+(dy as number), r, 0, Math.PI*2); ctx.fill();
         });
         ctx.globalCompositeOperation = "source-over";
       } else {
@@ -243,9 +247,16 @@ export default function Home() {
     rafRef.current = requestAnimationFrame(tick);
   }, [initCanvas]);
 
+  // Re-init canvas if window resizes
   useEffect(() => {
-    // Wait for layout to settle
-    const t = setTimeout(() => runSweep(), 600);
+    const onResize = () => { cancelAnimationFrame(rafRef.current); runSweep(); };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [runSweep]);
+
+  useEffect(() => {
+    // Wait for layout + image to settle before reading canvas dimensions
+    const t = setTimeout(() => runSweep(), 1000);
     return () => { clearTimeout(t); cancelAnimationFrame(rafRef.current); };
   }, [runSweep]);
 
@@ -334,51 +345,45 @@ export default function Home() {
           </h2>
         </div>
 
-        {/* Outer frame — perspective gives table feeling */}
+        {/* Counter frame with perspective tilt */}
         <div style={{ padding: "0 48px 80px" }}>
-          <div style={{
-            perspective: "900px",
-            perspectiveOrigin: "50% 0%",
-          }}>
+          {/* Zoom-in entrance wrapper — separate from canvas container so CSS animation
+              doesn't clobber the inline rotateX transform */}
+          <div className="counter-zoom" style={{ perspective: "900px", perspectiveOrigin: "50% 0%" }}>
             <div
-              className="counter-zoom"
               style={{
                 position: "relative",
                 borderRadius: 20,
                 overflow: "hidden",
-                height: "clamp(220px, 34vw, 460px)",
-                transform: "rotateX(6deg)",
+                height: "clamp(240px, 36vw, 480px)",
+                transform: "rotateX(5deg)",
                 transformOrigin: "50% 0%",
-                boxShadow: "0 24px 80px rgba(0,0,0,0.22), 0 8px 24px rgba(0,0,0,0.12)",
+                boxShadow: "0 24px 80px rgba(0,0,0,0.26), 0 8px 24px rgba(0,0,0,0.14)",
               }}
             >
-              {/* Real marble counter photo */}
-              <div ref={areaRef} style={{ position: "absolute", inset: 0 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&q=85&auto=format&fit=crop&crop=bottom"
-                  alt="marble counter"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center bottom" }}
-                  draggable={false}
-                />
-                {/* Slight warm overlay so it reads warmer / more "kitchen" */}
-                <div style={{ position: "absolute", inset: 0, background: "rgba(255,240,220,0.18)" }} />
-              </div>
-
-              {/* Dirty canvas overlay */}
-              <canvas
-                ref={canvasRef}
-                style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+              {/* Clean marble counter — close-up top-down stone surface */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={COUNTER_PHOTO}
+                alt="marble counter being cleaned"
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center center" }}
+                draggable={false}
               />
 
-              {/* 3D Sponge */}
+              {/* Dirty grime canvas — sits on top of the clean photo */}
+              <canvas
+                ref={canvasRef}
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }}
+              />
+
+              {/* 3D Sponge — rides along the wipe path */}
               <div style={{
                 position: "absolute",
                 left: sponge.x, top: sponge.y,
                 transform: `translate(-50%, -50%) rotate(${sponge.dir > 0 ? -8 : 172}deg) scaleY(0.88)`,
-                width: "clamp(100px, 10vw, 155px)",
+                width: "clamp(104px, 10.5vw, 160px)",
                 pointerEvents: "none",
-                filter: "drop-shadow(0 10px 22px rgba(0,0,0,0.5)) drop-shadow(0 3px 6px rgba(0,0,0,0.25))",
+                filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.55)) drop-shadow(0 4px 8px rgba(0,0,0,0.28))",
                 zIndex: 10,
                 opacity: sponge.x < -100 ? 0 : 1,
                 transition: "opacity 0.3s",
@@ -386,20 +391,20 @@ export default function Home() {
                 <Sponge3D />
               </div>
 
-              {/* After label */}
-              <div style={{ position: "absolute", bottom: 16, right: 24, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.65)", textShadow: "0 1px 4px rgba(0,0,0,0.3)" }}>
+              {/* After Shynly badge */}
+              <div style={{ position: "absolute", bottom: 16, right: 24, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.7)", textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}>
                 After Shynly ✦
               </div>
             </div>
           </div>
 
-          {/* Counter edge — makes it read as furniture */}
+          {/* Physical counter edge — anchors the surface visually */}
           <div style={{
-            height: 18,
-            background: "linear-gradient(to bottom, #D6CFC6, #C4BDB4)",
-            borderRadius: "0 0 12px 12px",
-            margin: "0 24px",
-            boxShadow: "0 6px 20px rgba(0,0,0,0.14)",
+            height: 20,
+            background: "linear-gradient(to bottom, #D4CCC2, #BEB6AC)",
+            borderRadius: "0 0 14px 14px",
+            margin: "0 20px",
+            boxShadow: "0 8px 24px rgba(0,0,0,0.18)",
           }} />
         </div>
       </section>
