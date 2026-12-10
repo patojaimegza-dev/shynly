@@ -82,12 +82,12 @@ export default function BookPage() {
       <nav style={{
         padding: "20px 48px",
         display: "flex", alignItems: "center", justifyContent: "space-between",
-        borderBottom: "1px solid rgba(242,217,204,0.06)",
+        borderBottom: "1px solid rgba(30,26,23,0.08)",
       }}>
         <Link href="/">
           <Image src="/logo-nav.svg" alt="Shynly" width={120} height={40} style={{ objectFit: "contain" }} />
         </Link>
-        <Link href="/" style={{ fontSize: 14, color: "rgba(242,217,204,0.4)", textDecoration: "none" }}>
+        <Link href="/" style={{ fontSize: 14, color: "var(--muted)", textDecoration: "none" }}>
           ← Back
         </Link>
       </nav>
