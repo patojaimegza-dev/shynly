@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-const KITCHEN_PHOTO = "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&q=80&auto=format&fit=crop";
+// Professional cleaning service photo (woman cleaning kitchen counter)
+const KITCHEN_PHOTO = "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=1600&q=80&auto=format&fit=crop";
 
 const SERVICES = [
   {
@@ -38,21 +39,69 @@ const AREAS = [
 
 export default function Home() {
   const [visible, setVisible] = useState(false);
-  const [sliderX, setSliderX] = useState(50);
-  const sliderRef = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
+  // Sponge wipe canvas
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const wipeAreaRef = useRef<HTMLDivElement>(null);
+  const isWiping = useRef(false);
+  const spongeRef = useRef<HTMLDivElement>(null);
+  const [spongePos, setSpongePos] = useState({ x: -100, y: -100 });
+  const [wiped, setWiped] = useState(0); // % clean
 
   useEffect(() => {
     const t = setTimeout(() => setVisible(true), 80);
     return () => clearTimeout(t);
   }, []);
 
-  const handleSliderMove = (clientX: number) => {
-    if (!sliderRef.current) return;
-    const rect = sliderRef.current.getBoundingClientRect();
-    const pct = Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100));
-    setSliderX(pct);
-  };
+  // Init canvas with "dirty" fill
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    ctx.fillStyle = "rgba(80,52,32,0.72)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // Add "stain" blobs
+    for (let i = 0; i < 18; i++) {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height;
+      const r = 20 + Math.random() * 60;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(${60+Math.floor(Math.random()*40)},${35+Math.floor(Math.random()*20)},10,0.55)`);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+  }, []);
+
+  const wipe = useCallback((clientX: number, clientY: number) => {
+    const canvas = canvasRef.current;
+    const area = wipeAreaRef.current;
+    if (!canvas || !area) return;
+    const rect = area.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    // Move sponge UI
+    setSpongePos({ x, y });
+    // Erase on canvas
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.globalCompositeOperation = "destination-out";
+    const r = 48;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, "rgba(0,0,0,1)");
+    g.addColorStop(0.6, "rgba(0,0,0,0.9)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.globalCompositeOperation = "source-over";
+    // Estimate % wiped
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let transparent = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] < 128) transparent++;
+    setWiped(Math.round((transparent / (canvas.width * canvas.height)) * 100));
+  }, []);
 
   return (
     <div style={{ background: "var(--bg)" }}>
@@ -167,11 +216,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ BEFORE / AFTER ═══════════════════════════════ */}
+      {/* ═══ SPONGE WIPE — Interactive ═════════════════════ */}
       <section style={{ padding: "96px 0 0", background: "var(--bg)" }}>
-        <div style={{ textAlign: "center", marginBottom: 48, padding: "0 48px" }}>
+        <div style={{ textAlign: "center", marginBottom: 40, padding: "0 48px" }}>
           <div style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 14 }}>
-            The difference
+            Try it yourself
           </div>
           <h2 style={{
             fontFamily: "var(--serif)",
@@ -180,94 +229,102 @@ export default function Home() {
             letterSpacing: "-0.5px",
             lineHeight: 1.1,
           }}>
-            See it for yourself.
+            Wipe the mess away.
           </h2>
+          <p style={{ fontSize: 15, color: "var(--muted)", marginTop: 14 }}>
+            {wiped < 20
+              ? "Drag your sponge across the surface ↓"
+              : wiped < 60
+              ? "Keep going…"
+              : wiped < 90
+              ? "Looking clean!"
+              : "✦ Spotless. That's the Shynly standard."}
+          </p>
         </div>
 
-        {/* Drag slider */}
+        {/* Wipe area */}
         <div
-          ref={sliderRef}
+          ref={wipeAreaRef}
           style={{
             position: "relative",
             width: "100%",
-            aspectRatio: "16/8",
+            height: "clamp(260px, 42vw, 580px)",
             overflow: "hidden",
-            cursor: "ew-resize",
+            cursor: "none",
             userSelect: "none",
+            touchAction: "none",
           }}
-          onMouseDown={() => { dragging.current = true; }}
-          onMouseMove={e => { if (dragging.current) handleSliderMove(e.clientX); }}
-          onMouseUp={() => { dragging.current = false; }}
-          onMouseLeave={() => { dragging.current = false; }}
-          onTouchStart={e => { dragging.current = true; handleSliderMove(e.touches[0].clientX); }}
-          onTouchMove={e => { handleSliderMove(e.touches[0].clientX); }}
-          onTouchEnd={() => { dragging.current = false; }}
+          onMouseDown={e => { isWiping.current = true; wipe(e.clientX, e.clientY); }}
+          onMouseMove={e => {
+            const rect = wipeAreaRef.current!.getBoundingClientRect();
+            setSpongePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+            if (isWiping.current) wipe(e.clientX, e.clientY);
+          }}
+          onMouseUp={() => { isWiping.current = false; }}
+          onMouseLeave={() => { isWiping.current = false; setSpongePos({ x: -200, y: -200 }); }}
+          onTouchStart={e => { isWiping.current = true; wipe(e.touches[0].clientX, e.touches[0].clientY); }}
+          onTouchMove={e => { e.preventDefault(); wipe(e.touches[0].clientX, e.touches[0].clientY); }}
+          onTouchEnd={() => { isWiping.current = false; }}
         >
-          {/* AFTER — clean kitchen (full width) */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={KITCHEN_PHOTO}
-            alt="After cleaning"
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
-            draggable={false}
-          />
-
-          {/* BEFORE — same photo with dirty overlay */}
+          {/* Clean surface underneath */}
           <div style={{
             position: "absolute", inset: 0,
-            width: `${sliderX}%`,
-            overflow: "hidden",
+            background: "linear-gradient(170deg, #F8F5F0 0%, #EDE8E0 100%)",
           }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={KITCHEN_PHOTO}
-              alt="Before cleaning"
-              style={{
-                position: "absolute", top: 0, left: 0,
-                width: sliderRef.current ? `${sliderRef.current.offsetWidth}px` : "100vw",
-                height: "100%",
-                objectFit: "cover",
-                filter: "saturate(0.3) brightness(0.65) sepia(0.3)",
-              }}
-              draggable={false}
-            />
-            {/* Grime overlay */}
+            {/* Marble veins */}
+            <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.25 }} viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+              <path d="M0 120 Q300 80 600 180 T1200 150" fill="none" stroke="#C8B8A8" strokeWidth="2"/>
+              <path d="M0 300 Q200 260 500 340 T1200 310" fill="none" stroke="#C8B8A8" strokeWidth="1.5"/>
+              <path d="M100 0 Q180 200 160 500" fill="none" stroke="#D0C0B0" strokeWidth="1"/>
+              <path d="M700 0 Q780 150 750 500" fill="none" stroke="#C8B8A8" strokeWidth="1.5"/>
+              <path d="M0 420 Q400 380 800 460 T1200 420" fill="none" stroke="#C0B0A0" strokeWidth="1"/>
+            </svg>
+            {/* "Clean" label */}
             <div style={{
-              position: "absolute", inset: 0,
-              background: "rgba(60,40,20,0.35)",
-              mixBlendMode: "multiply",
+              position: "absolute", bottom: 24, right: 32,
+              fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase",
+              color: "var(--muted)", opacity: 0.5,
+            }}>After Shynly ✦</div>
+          </div>
+
+          {/* Dirty canvas overlay */}
+          <canvas
+            ref={canvasRef}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+          />
+
+          {/* Sponge cursor */}
+          <div
+            ref={spongeRef}
+            style={{
+              position: "absolute",
+              left: spongePos.x,
+              top: spongePos.y,
+              transform: "translate(-50%, -50%) rotate(-15deg)",
+              width: 72,
+              pointerEvents: "none",
+              filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.35))",
+              zIndex: 10,
+              transition: "opacity 0.2s",
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/sponge.jpg" alt="" style={{ width: "100%", borderRadius: 8 }} draggable={false} />
+          </div>
+
+          {/* Progress bar */}
+          <div style={{
+            position: "absolute", bottom: 0, left: 0, right: 0,
+            height: 3,
+            background: "rgba(30,26,23,0.08)",
+          }}>
+            <div style={{
+              height: "100%",
+              width: `${wiped}%`,
+              background: "var(--coral)",
+              transition: "width 0.1s",
             }} />
           </div>
-
-          {/* Divider line */}
-          <div style={{
-            position: "absolute", top: 0, bottom: 0,
-            left: `${sliderX}%`,
-            width: 2,
-            background: "#fff",
-            transform: "translateX(-50%)",
-            boxShadow: "0 0 12px rgba(0,0,0,0.4)",
-          }} />
-
-          {/* Handle */}
-          <div style={{
-            position: "absolute",
-            top: "50%", left: `${sliderX}%`,
-            transform: "translate(-50%, -50%)",
-            width: 44, height: 44,
-            borderRadius: "50%",
-            background: "#fff",
-            boxShadow: "0 4px 20px rgba(0,0,0,0.3)",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 16, color: "var(--text)",
-            pointerEvents: "none",
-          }}>
-            ⟷
-          </div>
-
-          {/* Labels */}
-          <div style={{ position: "absolute", top: 20, left: 20, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.7)", background: "rgba(0,0,0,0.35)", padding: "5px 12px", borderRadius: 100 }}>Before</div>
-          <div style={{ position: "absolute", top: 20, right: 20, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.9)", background: "rgba(0,0,0,0.35)", padding: "5px 12px", borderRadius: 100 }}>After</div>
         </div>
       </section>
 
