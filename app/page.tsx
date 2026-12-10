@@ -320,52 +320,82 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SPONGE WIPE — marble counter */}
-      <section style={{ padding: "96px 0 0", background: "var(--bg)" }}>
-        <div style={{ textAlign: "center", marginBottom: 40, padding: "0 48px" }}>
+      {/* SPONGE WIPE — real counter photo */}
+      <section style={{ padding: "80px 0 0", background: "var(--bg)" }}>
+        <div style={{ textAlign: "center", marginBottom: 36, padding: "0 48px" }}>
           <div style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 14 }}>The difference</div>
-          <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(34px, 4vw, 54px)", fontWeight: 400, letterSpacing: "-0.5px", lineHeight: 1.1 }}>Watch the mess disappear.</h2>
+          <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(34px, 4vw, 54px)", fontWeight: 400, letterSpacing: "-0.5px", lineHeight: 1.1 }}>
+            Watch the mess disappear.
+          </h2>
         </div>
 
-        <div ref={areaRef} style={{ position: "relative", width: "100%", height: "clamp(240px, 38vw, 500px)", overflow: "hidden", userSelect: "none" }}>
-
-          {/* Clean marble counter — the "after" */}
-          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(170deg, #F5F1EA 0%, #EAE3D8 60%, #E2D9CC 100%)" }}>
-            <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.30 }} viewBox="0 0 1400 500" preserveAspectRatio="xMidYMid slice">
-              <path d="M0 80  Q350 55  700 130 T1400 100" fill="none" stroke="#C0AE96" strokeWidth="2.5"/>
-              <path d="M0 200 Q280 170 560 240 T1120 210 T1400 190" fill="none" stroke="#B8A48A" strokeWidth="1.5"/>
-              <path d="M0 350 Q420 310 840 390 T1400 350" fill="none" stroke="#C0AE96" strokeWidth="2"/>
-              <path d="M0 450 Q200 430 500 460 T1000 440 T1400 455" fill="none" stroke="#B0A090" strokeWidth="1"/>
-              <path d="M180 0  Q220 250  200 500" fill="none" stroke="#C8B8A0" strokeWidth="1.5"/>
-              <path d="M600 0  Q650 180  630 500" fill="none" stroke="#BCA890" strokeWidth="2"/>
-              <path d="M1050 0 Q1080 220 1060 500" fill="none" stroke="#C0B0A0" strokeWidth="1.5"/>
-              <path d="M380 0  Q360 150  400 500" fill="none" stroke="#B8A890" strokeWidth="1"/>
-              <path d="M850 0  Q880 300  860 500" fill="none" stroke="#C4B4A0" strokeWidth="1"/>
-            </svg>
-            {/* Counter edge / depth */}
-            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 20, background: "linear-gradient(to bottom, transparent, rgba(160,140,120,0.25))" }} />
-            <div style={{ position: "absolute", bottom: 20, left: 0, right: 0, height: 4, background: "rgba(140,120,100,0.20)" }} />
-            {/* Clean label */}
-            <div style={{ position: "absolute", bottom: 28, right: 36, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "#8C7A68", opacity: 0.5 }}>After Shynly ✦</div>
-          </div>
-
-          {/* Dirty canvas overlay */}
-          <canvas ref={canvasRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
-
-          {/* 3D Sponge */}
+        {/* Outer frame — perspective gives table feeling */}
+        <div style={{ padding: "0 48px 80px" }}>
           <div style={{
-            position: "absolute",
-            left: sponge.x, top: sponge.y,
-            transform: `translate(-50%, -50%) rotate(${sponge.dir > 0 ? -10 : 170}deg) scaleY(0.92)`,
-            width: "clamp(80px, 9vw, 130px)",
-            pointerEvents: "none",
-            filter: "drop-shadow(0 8px 18px rgba(0,0,0,0.42)) drop-shadow(0 2px 4px rgba(0,0,0,0.22))",
-            zIndex: 10,
-            opacity: sponge.x < -100 ? 0 : 1,
-            transition: "opacity 0.3s",
+            perspective: "900px",
+            perspectiveOrigin: "50% 0%",
           }}>
-            <Sponge3D />
+            <div
+              className="counter-zoom"
+              style={{
+                position: "relative",
+                borderRadius: 20,
+                overflow: "hidden",
+                height: "clamp(220px, 34vw, 460px)",
+                transform: "rotateX(6deg)",
+                transformOrigin: "50% 0%",
+                boxShadow: "0 24px 80px rgba(0,0,0,0.22), 0 8px 24px rgba(0,0,0,0.12)",
+              }}
+            >
+              {/* Real marble counter photo */}
+              <div ref={areaRef} style={{ position: "absolute", inset: 0 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=1600&q=85&auto=format&fit=crop"
+                  alt="marble counter"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 40%" }}
+                  draggable={false}
+                />
+                {/* Slight warm overlay so it reads warmer / more "kitchen" */}
+                <div style={{ position: "absolute", inset: 0, background: "rgba(255,240,220,0.18)" }} />
+              </div>
+
+              {/* Dirty canvas overlay */}
+              <canvas
+                ref={canvasRef}
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+              />
+
+              {/* 3D Sponge */}
+              <div style={{
+                position: "absolute",
+                left: sponge.x, top: sponge.y,
+                transform: `translate(-50%, -50%) rotate(${sponge.dir > 0 ? -8 : 172}deg) scaleY(0.88)`,
+                width: "clamp(72px, 7vw, 110px)",
+                pointerEvents: "none",
+                filter: "drop-shadow(0 10px 22px rgba(0,0,0,0.5)) drop-shadow(0 3px 6px rgba(0,0,0,0.25))",
+                zIndex: 10,
+                opacity: sponge.x < -100 ? 0 : 1,
+                transition: "opacity 0.3s",
+              }}>
+                <Sponge3D />
+              </div>
+
+              {/* After label */}
+              <div style={{ position: "absolute", bottom: 16, right: 24, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.65)", textShadow: "0 1px 4px rgba(0,0,0,0.3)" }}>
+                After Shynly ✦
+              </div>
+            </div>
           </div>
+
+          {/* Counter edge — makes it read as furniture */}
+          <div style={{
+            height: 18,
+            background: "linear-gradient(to bottom, #D6CFC6, #C4BDB4)",
+            borderRadius: "0 0 12px 12px",
+            margin: "0 24px",
+            boxShadow: "0 6px 20px rgba(0,0,0,0.14)",
+          }} />
         </div>
       </section>
 
